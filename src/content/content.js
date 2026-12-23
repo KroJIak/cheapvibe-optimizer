@@ -21,33 +21,47 @@
 
   const { STORAGE_KEYS, SITE_PROFILE } = CVO;
 
-  const SNOWFLAKE_SVG = [
-    '<svg class="cvo-snow-toggle__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"',
-    ' fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"',
-    ' aria-hidden="true">',
-    '<path d="m10 20-1.25-2.5L6 18"></path>',
-    '<path d="M10 4 8.75 6.5 6 6"></path>',
-    '<path d="m14 20 1.25-2.5L18 18"></path>',
-    '<path d="m14 4 1.25 2.5L18 6"></path>',
-    '<path d="m17 21-3-6h-4"></path>',
-    '<path d="m17 3-3 6 1.5 3"></path>',
-    '<path d="M2 12h6.5L10 9"></path>',
-    '<path d="m20 10-1.5 2 1.5 2"></path>',
-    '<path d="M22 12h-6.5L14 15"></path>',
-    '<path d="m4 10 1.5 2L4 14"></path>',
-    '<path d="m7 21 3-6-1.5-3"></path>',
-    '<path d="m7 3 3 6h4"></path>',
-    '</svg>',
-  ].join('');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const NOTICE_SVG = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"',
-    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
-    '<path d="M12 9v4"></path>',
-    '<path d="M12 17h.01"></path>',
-    '<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path>',
-    '</svg>',
-  ].join('');
+  const SNOWFLAKE_PATHS = [
+    'm10 20-1.25-2.5L6 18',
+    'M10 4 8.75 6.5 6 6',
+    'm14 20 1.25-2.5L18 18',
+    'm14 4 1.25 2.5L18 6',
+    'm17 21-3-6h-4',
+    'm17 3-3 6 1.5 3',
+    'M2 12h6.5L10 9',
+    'm20 10-1.5 2 1.5 2',
+    'M22 12h-6.5L14 15',
+    'm4 10 1.5 2L4 14',
+    'm7 21 3-6-1.5-3',
+    'm7 3 3 6h4',
+  ];
+
+  const NOTICE_PATHS = [
+    'M12 9v4',
+    'M12 17h.01',
+    'M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  ];
+
+  function createSvgIcon(paths, className) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    if (className) svg.setAttribute('class', className);
+
+    for (const d of paths) {
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    }
+    return svg;
+  }
 
   let settings = { ...CVO.DEFAULTS };
   let dismissed = {};
@@ -194,7 +208,11 @@
       switchEl.className = 'cvo-snow-toggle';
       switchEl.setAttribute('role', 'switch');
       switchEl.setAttribute('aria-label', 'Снег на странице');
-      switchEl.innerHTML = `${SNOWFLAKE_SVG}<span class="cvo-snow-toggle__dot" aria-hidden="true"></span>`;
+      switchEl.appendChild(createSvgIcon(SNOWFLAKE_PATHS, 'cvo-snow-toggle__icon'));
+      const dot = document.createElement('span');
+      dot.className = 'cvo-snow-toggle__dot';
+      dot.setAttribute('aria-hidden', 'true');
+      switchEl.appendChild(dot);
       switchEl.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -350,18 +368,44 @@
       bannerEl.className = 'cvo-banner';
       bannerEl.setAttribute('role', 'status');
       bannerEl.setAttribute('aria-live', 'polite');
-      bannerEl.innerHTML = [
-        `<span class="cvo-banner__mark" aria-hidden="true">${NOTICE_SVG}</span>`,
-        '<div class="cvo-banner__body">',
-        '<b class="cvo-banner__title"></b>',
-        '<p class="cvo-banner__text"></p>',
-        '<div class="cvo-banner__actions">',
-        '<button type="button" class="cvo-banner__btn cvo-banner__btn--primary" data-action="primary"></button>',
-        '<button type="button" class="cvo-banner__btn" data-action="secondary"></button>',
-        '</div>',
-        '</div>',
-        '<button type="button" class="cvo-banner__close" data-action="close" aria-label="Закрыть уведомление">×</button>',
-      ].join('');
+
+      const mark = document.createElement('span');
+      mark.className = 'cvo-banner__mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.appendChild(createSvgIcon(NOTICE_PATHS));
+
+      const body = document.createElement('div');
+      body.className = 'cvo-banner__body';
+
+      const title = document.createElement('b');
+      title.className = 'cvo-banner__title';
+
+      const text = document.createElement('p');
+      text.className = 'cvo-banner__text';
+
+      const actions = document.createElement('div');
+      actions.className = 'cvo-banner__actions';
+
+      const primary = document.createElement('button');
+      primary.type = 'button';
+      primary.className = 'cvo-banner__btn cvo-banner__btn--primary';
+      primary.dataset.action = 'primary';
+
+      const secondary = document.createElement('button');
+      secondary.type = 'button';
+      secondary.className = 'cvo-banner__btn';
+      secondary.dataset.action = 'secondary';
+
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'cvo-banner__close';
+      close.dataset.action = 'close';
+      close.setAttribute('aria-label', 'Закрыть уведомление');
+      close.textContent = '×';
+
+      actions.append(primary, secondary);
+      body.append(title, text, actions);
+      bannerEl.append(mark, body, close);
       bannerEl.addEventListener('click', onBannerClick);
     }
 
