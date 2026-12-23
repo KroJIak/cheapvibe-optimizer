@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CheapVibe Optimizer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8Z" />
+            </svg>
+          </span>
+          <div class="brand__copy">
+            <h1>CheapVibe Optimizer</h1>
+            <p>Лёгкий и быстрый cheapvibecode.ru</p>
+          </div>
+        </div>
+        <span class="version" id="version">v0.1.0</span>
+      </header>
+
+      <section class="status-card" id="status-card" data-state="loading">
+        <div class="status-card__main">
+          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+          <div class="status-card__copy">
+            <b id="status-title">Проверяем страницу…</b>
+            <p id="status-subtitle">Подключаемся к активной вкладке</p>
+          </div>
+          <button type="button" class="link-btn hidden" id="disable-btn">Выключить</button>
+        </div>
+        <div class="status-card__meta" id="site-meta">—</div>
+      </section>
+
+      <button type="button" class="optimize-btn" id="optimize-btn" disabled>
+        <span class="optimize-btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8Z" />
+          </svg>
+        </span>
+        <span class="optimize-btn__label" id="optimize-label">Оптимизировать</span>
+        <span class="optimize-btn__arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="hint" id="optimize-hint">Откроет cheapvibecode.ru и применит оптимизацию.</p>
+
+      <section class="card" aria-labelledby="settings-title">
+        <div class="card__head">
+          <h2 id="settings-title">Настройки</h2>
+          <span class="card__badge" id="settings-badge">4 функции</span>
+        </div>
+
+        <div class="row">
+          <div class="row__copy">
+            <b>Снег и гирлянды</b>
+            <small>Показывать зимние эффекты на сайте</small>
+          </div>
+          <button type="button" class="switch" id="sw-snow" role="switch" aria-checked="false" aria-label="Снег и гирлянды">
+            <span class="switch__thumb"></span>
+          </button>
+        </div>
+
+        <div class="row">
+          <div class="row__copy">
+            <b>Декоративные анимации</b>
+            <small>Отключить постоянные движения и переходы</small>
+          </div>
+          <button type="button" class="switch" id="sw-animations" role="switch" aria-checked="true" aria-label="Декоративные анимации">
+            <span class="switch__thumb"></span>
+          </button>
+        </div>
+
+        <div class="row">
+          <div class="row__copy">
+            <b>Тяжёлые эффекты</b>
+            <small>Убрать blur, backdrop-filter и свечение</small>
+          </div>
+          <button type="button" class="switch" id="sw-heavy" role="switch" aria-checked="true" aria-label="Тяжёлые эффекты">
+            <span class="switch__thumb"></span>
+          </button>
+        </div>
+
+        <div class="row">
+          <div class="row__copy">
+            <b>Пауза в фоне</b>
+            <small>Останавливать анимации в неактивной вкладке</small>
+          </div>
+          <button type="button" class="switch" id="sw-pause" role="switch" aria-checked="true" aria-label="Пауза в фоне">
+            <span class="switch__thumb"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="notice hidden" id="notice" data-kind="warn">
+        <div class="notice__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
+            <path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+          </svg>
+        </div>
+        <div class="notice__copy">
+          <b id="notice-title">Сайт обновился</b>
+          <p id="notice-text"></p>
+          <div class="notice__actions">
+            <button type="button" class="btn btn--small btn--mint" id="notice-check">Проверить обновление</button>
+            <button type="button" class="btn btn--small" id="notice-report">Сообщить автору</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card update-card" aria-labelledby="update-title">
+        <div class="update-card__copy">
+          <b id="update-title">Обновления</b>
+          <p id="update-text">Проверяем GitHub Releases…</p>
+        </div>
+        <div class="update-card__actions">
+          <button type="button" class="btn btn--small" id="check-updates">Проверить</button>
+          <a class="btn btn--small btn--mint hidden" id="download-update" href="#" target="_blank" rel="noreferrer">Скачать</a>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <a href="https://github.com/KroJIak/cheapvibe-optimizer" target="_blank" rel="noreferrer">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/KroJIak/cheapvibe-optimizer/issues" id="report-link" target="_blank" rel="noreferrer">Сообщить о проблеме</a>
+        <span class="foot__spacer"></span>
+        <span class="foot__privacy">Без телеметрии</span>
+      </footer>
+    </main>
+
+    <script src="../shared/config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

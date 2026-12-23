@@ -1,0 +1,46 @@
+name: Сообщение об обновлении сайта
+description: Сайт cheapvibecode.ru изменился, и расширению может понадобиться обновление
+title: "[site-update] "
+labels: ["site-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете поддерживать расширение актуальным!
+        Если расширение показало предупреждение о несовместимости, вставьте его диагностику ниже.
+  - type: input
+    id: page
+    attributes:
+      label: Страница сайта
+      description: На какой странице cheapvibecode.ru проявилась проблема?
+      placeholder: https://cheapvibecode.ru/portal/dashboard
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что изменилось или сломалось
+      description: Опишите, что перестало работать, что выглядит странно или какой элемент сайта изменился.
+      placeholder: Например, переключатель снега пропал из шапки, или снег снова появился после обновления сайта.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Диагностика из расширения
+      description: Скопируйте текст из баннера или поп-апа (версия расширения, build ID, статус проверки).
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Скриншоты или дополнительный контекст
+      description: Можно перетащить изображения сюда.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я обновил страницу cheapvibecode.ru и проверил, что проблема повторяется.
+          required: true
+        - label: Я проверил последний релиз расширения на GitHub и у меня установлена последняя версия.
+          required: true

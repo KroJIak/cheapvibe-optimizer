@@ -1,0 +1,365 @@
+/*
+ * CheapVibe Optimizer — page styles.
+ *
+ * Every rule is gated by a data attribute on <html> or scoped to .cvo-* so the
+ * extension never restyles the site unless the user has the feature enabled.
+ */
+
+/* --------------------------------------------------------------------------
+ * Snow and New Year decorations
+ * -------------------------------------------------------------------------- */
+
+html[data-cvo-snow="off"] .winter-scene,
+html[data-cvo-snow="off"] .lp-snow,
+html[data-cvo-snow="off"] .snowbank,
+html[data-cvo-snow="off"] [class*="year-review-winter_decor"],
+html[data-cvo-snow="off"] .hd::before,
+html[data-cvo-snow="off"] .lp-header::before,
+html[data-cvo-snow="off"] .lp .hd-brand::after,
+html[data-cvo-snow="off"] .lp-footer__brand::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Decorative motion
+ *
+ * Mirrors the site's own prefers-reduced-motion fallback, but only while the
+ * extension setting is enabled. Functional loading spinners are restored
+ * below so loading states remain understandable.
+ * -------------------------------------------------------------------------- */
+
+html[data-cvo-motion="off"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-cvo-motion="off"] .lp *,
+html[data-cvo-motion="off"] .lp *::before,
+html[data-cvo-motion="off"] .lp *::after,
+html[data-cvo-motion="off"] .winter-scene *,
+html[data-cvo-motion="off"] .winter-scene *::before,
+html[data-cvo-motion="off"] .winter-scene *::after,
+html[data-cvo-motion="off"] .cvo-banner *,
+html[data-cvo-motion="off"] .cvo-banner *::before,
+html[data-cvo-motion="off"] .cvo-banner *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-cvo-motion="off"] .lp-snow::before,
+html[data-cvo-motion="off"] .lp-snow::after,
+html[data-cvo-motion="off"] .snowbank__drift,
+html[data-cvo-motion="off"] .snowbank__drift::before,
+html[data-cvo-motion="off"] .snowbank__pass,
+html[data-cvo-motion="off"] .snowplow {
+  animation: none !important;
+}
+
+html[data-cvo-motion="off"] .snowbank__pass {
+  display: none !important;
+}
+
+/* Keep loading feedback alive when decorative motion is off. */
+html[data-cvo-motion="off"] .lp .animate-spin,
+html[data-cvo-motion="off"] .lp .lucide-loader-circle,
+html[data-cvo-motion="off"] .lp .kp-spin,
+html[data-cvo-motion="off"] .lp .rd-spin,
+html[data-cvo-motion="off"] .lp .cv-spin,
+html[data-cvo-motion="off"] .lp .cv-hist__spin {
+  animation: spin 1s linear infinite !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Heavy visual effects
+ * -------------------------------------------------------------------------- */
+
+html[data-cvo-heavy="off"] *,
+html[data-cvo-heavy="off"] *::before,
+html[data-cvo-heavy="off"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-cvo-heavy="off"] .lp :is(.us-head, .pg-sec-head) ~ .pg-stats > div::before,
+html[data-cvo-heavy="off"] .lp :is(.us-chart, .pg-duo > .pg-panel:first-child)::before,
+html[data-cvo-heavy="off"] .lp .mm-map__sweet,
+html[data-cvo-heavy="off"] .lp .mm-map__line,
+html[data-cvo-heavy="off"] .lp .lp-glow::after,
+html[data-cvo-heavy="off"] .lp .snowplow {
+  filter: none !important;
+}
+
+html[data-cvo-heavy="off"] .lp :is(.us-head, .pg-sec-head) ~ .pg-stats > div::before,
+html[data-cvo-heavy="off"] .lp :is(.us-chart, .pg-duo > .pg-panel:first-child)::before,
+html[data-cvo-heavy="off"] .lp .mm-map__sweet {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Background tab throttling
+ * -------------------------------------------------------------------------- */
+
+html[data-cvo-paused="on"] .lp *,
+html[data-cvo-paused="on"] .lp *::before,
+html[data-cvo-paused="on"] .lp *::after,
+html[data-cvo-paused="on"] .winter-scene *,
+html[data-cvo-paused="on"] .winter-scene *::before,
+html[data-cvo-paused="on"] .winter-scene *::after,
+html[data-cvo-paused="on"] .lp .animate-spin,
+html[data-cvo-paused="on"] .lp .lucide-loader-circle,
+html[data-cvo-paused="on"] .lp .kp-spin,
+html[data-cvo-paused="on"] .lp .rd-spin,
+html[data-cvo-paused="on"] .lp .cv-spin,
+html[data-cvo-paused="on"] .lp .cv-hist__spin {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Header snow switch
+ * -------------------------------------------------------------------------- */
+
+.cvo-snow-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted, #93a99d);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.cvo-snow-toggle:hover {
+  color: var(--text, #f5fbff);
+  background: rgba(245, 251, 255, 0.06);
+}
+
+.cvo-snow-toggle:focus-visible {
+  outline: 2px solid var(--mint, #40ffbc);
+  outline-offset: 2px;
+}
+
+.cvo-snow-toggle__icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cvo-snow-toggle[aria-checked="true"] {
+  color: var(--mint, #40ffbc);
+}
+
+.cvo-snow-toggle[aria-checked="false"] .cvo-snow-toggle__icon {
+  opacity: 0.45;
+}
+
+.cvo-snow-toggle[aria-checked="false"]::after {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.cvo-snow-toggle__dot {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6c8377;
+  box-shadow: 0 0 0 2px #0d0d10;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cvo-snow-toggle[aria-checked="true"] .cvo-snow-toggle__dot {
+  background: #40ffbc;
+  box-shadow: 0 0 0 2px #0d0d10, 0 0 8px rgba(64, 255, 188, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+ * Compatibility / update notice
+ * -------------------------------------------------------------------------- */
+
+.cvo-banner {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(430px, calc(100vw - 32px));
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px 12px 14px 14px;
+  border: 1px solid rgba(245, 251, 255, 0.1);
+  border-radius: 14px;
+  background: #121215;
+  color: #f5fbff;
+  box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.45);
+  font: 500 13px/1.45 "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+}
+
+.cvo-banner[data-kind="warn"] {
+  border-color: rgba(255, 200, 87, 0.34);
+}
+
+.cvo-banner[data-kind="danger"] {
+  border-color: rgba(255, 133, 139, 0.4);
+}
+
+.cvo-banner__mark {
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(64, 255, 188, 0.12);
+  color: #40ffbc;
+}
+
+.cvo-banner[data-kind="warn"] .cvo-banner__mark {
+  background: rgba(255, 200, 87, 0.12);
+  color: #ffc857;
+}
+
+.cvo-banner[data-kind="danger"] .cvo-banner__mark {
+  background: rgba(255, 133, 139, 0.12);
+  color: #ff858b;
+}
+
+.cvo-banner__mark svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.cvo-banner__body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cvo-banner__title {
+  display: block;
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f5fbff;
+}
+
+.cvo-banner__text {
+  margin: 0;
+  color: rgba(245, 251, 255, 0.62);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.cvo-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cvo-banner__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  margin: 0;
+  padding: 5px 11px;
+  box-sizing: border-box;
+  border: 1px solid rgba(245, 251, 255, 0.09);
+  border-radius: 8px;
+  background: rgba(245, 251, 255, 0.06);
+  color: #f5fbff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cvo-banner__btn:hover {
+  background: rgba(245, 251, 255, 0.1);
+}
+
+.cvo-banner__btn:focus-visible,
+.cvo-banner__close:focus-visible {
+  outline: 2px solid #40ffbc;
+  outline-offset: 2px;
+}
+
+.cvo-banner__btn--primary {
+  border-color: transparent;
+  background: #40ffbc;
+  color: #0e0e12;
+}
+
+.cvo-banner__btn--primary:hover {
+  background: #6affd0;
+}
+
+.cvo-banner__close {
+  appearance: none;
+  flex: 0 0 26px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -2px -2px 0 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(245, 251, 255, 0.45);
+  font: 400 20px/1 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cvo-banner__close:hover {
+  background: rgba(245, 251, 255, 0.06);
+  color: #f5fbff;
+}
+
+@media (max-width: 520px) {
+  .cvo-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
+@media print {
+  .cvo-banner,
+  .cvo-snow-toggle {
+    display: none !important;
+  }
+}

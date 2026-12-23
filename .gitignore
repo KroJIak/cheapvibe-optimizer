@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+*.zip
+*.crx
+*.xpi
+*.tsbuildinfo
+
+# Extension signing keys and secrets
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+session.json
+
+# Tests and coverage
+coverage/
+.nyc_output/
+.vitest/
+test-results/
+playwright-report/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local runtime data and browser profiles
+backups/
+chrome-profile/
+firefox-profile/
+.web-ext-artifacts/
+web-ext-artifacts/
+*.tmp
+*.bak
+
+# Tool caches
+.cache/
+.eslintcache
+.parcel-cache/
+.turbo/
+.vite/
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local agent notes
+AGENTS.md

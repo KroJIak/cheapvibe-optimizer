@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "CheapVibe Optimizer",
+  "short_name": "CheapVibe Opt",
+  "version": "0.1.0",
+  "description": "Оптимизирует cheapvibecode.ru: убирает снег, лишние анимации и тяжёлые эффекты, следит за совместимостью и обновлениями.",
+  "minimum_chrome_version": "110",
+  "homepage_url": "https://github.com/KroJIak/cheapvibe-optimizer",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": [
+    "https://cheapvibecode.ru/*",
+    "https://www.cheapvibecode.ru/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js",
+    "scripts": [
+      "src/shared/config.js",
+      "src/background/background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cheapvibe-optimizer@krojiak.github.io",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "action": {
+    "default_title": "CheapVibe Optimizer",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://cheapvibecode.ru/*",
+        "https://www.cheapvibecode.ru/*"
+      ],
+      "js": [
+        "src/shared/config.js",
+        "src/content/content.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

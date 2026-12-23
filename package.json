@@ -1,0 +1,33 @@
+{
+  "name": "cheapvibe-optimizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial Chrome extension that makes cheapvibecode.ru lighter and quieter: snow switch, reduced motion, no heavy blur, site compatibility checks and GitHub release updates.",
+  "author": "KroJIak",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KroJIak/cheapvibe-optimizer.git"
+  },
+  "homepage": "https://github.com/KroJIak/cheapvibe-optimizer#readme",
+  "bugs": {
+    "url": "https://github.com/KroJIak/cheapvibe-optimizer/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs && node --test tests/*.test.js",
+    "test": "node --test tests/*.test.js",
+    "package": "bash scripts/package.sh"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "cheapvibecode",
+    "performance",
+    "optimization",
+    "snow-toggle",
+    "github-releases"
+  ]
+}

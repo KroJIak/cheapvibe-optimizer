@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Static checks and unit tests
+        run: npm run check
+      - name: Build release archive
+        run: npm run package
+      - name: Upload archive artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheapvibe-optimizer-archive
+          path: dist/cheapvibe-optimizer-v*.zip
+          if-no-files-found: error
