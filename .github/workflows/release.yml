@@ -40,7 +40,8 @@ jobs:
         run: |
           VERSION="$(node -p "require('./manifest.json').version")"
           ZIP="dist/cheapvibe-optimizer-v${VERSION}.zip"
-          gh release create "v${VERSION}" "$ZIP" \
+          XPI="dist/cheapvibe-optimizer-v${VERSION}.xpi"
+          gh release create "v${VERSION}" "$ZIP" "$XPI" \
             --title "CheapVibe Optimizer v${VERSION}" \
             --generate-notes \
             --verify-tag

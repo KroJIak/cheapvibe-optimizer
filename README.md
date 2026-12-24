@@ -16,7 +16,7 @@
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-16a34a?style=for-the-badge">
   <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-111111?style=for-the-badge">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=for-the-badge">
-  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-111111?style=for-the-badge">
+  <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-111111?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -69,6 +69,7 @@ The extension never rewrites site content, never removes site nodes and never in
 | --- | --- |
 | **Master switch** | Single toggle with a play icon turns optimization on and off. |
 | **Home button** | Adds **Главная** before **Модели** in the site header; can be toggled in **Additional settings**. |
+| **Static header nav** | Removes the letter-by-letter hover typing from site header links; all links stay static like **Главная**. |
 | **Snow switch** | Snowflake switch in the site header, remembered across reloads. |
 | **Additional settings** | Native collapsible section: Home button, snow, animations, heavy effects, background pause. |
 | **Site change notice** | A dismissible notice in the bottom-right corner with a report link when the site changes. |
@@ -76,11 +77,11 @@ The extension never rewrites site content, never removes site nodes and never in
 
 ## Install
 
-Download `cheapvibe-optimizer-v0.3.0.zip` from [Releases](https://github.com/KroJIak/cheapvibe-optimizer/releases/latest) and unzip it into a permanent folder.
+Download `cheapvibe-optimizer-v0.4.0.zip` from [Releases](https://github.com/KroJIak/cheapvibe-optimizer/releases/latest) and unzip it into a permanent folder.
 
 **Chrome / Chromium / Edge:** open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the folder with `manifest.json`.
 
-**Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and select `manifest.json`. Temporary add-ons are removed when Firefox restarts; for a permanent install Firefox requires a signed add-on.
+**Firefox:** open `about:addons`, click the gear icon → **Install Add-on From File…** and pick `cheapvibe-optimizer-v0.4.0.xpi`. Firefox Release/Beta requires a signed add-on; on ESR, Developer Edition or Nightly enable `xpinstall.signatures.required = false` in `about:config` for the unsigned build. Temporary install via `about:debugging#/runtime/this-firefox` works too, but does not survive a restart.
 
 Alternatively, clone the repository and load its root — `manifest.json` lives there:
 
@@ -137,7 +138,7 @@ No analytics, no remote code, no personal data. The only network request is a re
 ```bash
 npm run check      # manifest, locales, JS syntax, unit tests
 npm test           # unit tests only
-npm run package    # builds dist/cheapvibe-optimizer-v0.3.0.zip
+npm run package    # builds dist/cheapvibe-optimizer-v0.4.0.zip
 ```
 
 Key files: `manifest.json`, `_locales/`, `src/shared/config.js` (settings, i18n, site profile), `src/content/` (page CSS and script), `src/popup/` (UI), `src/background/` (background service worker).

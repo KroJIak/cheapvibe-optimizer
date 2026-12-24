@@ -63,6 +63,17 @@ html[data-cvo-motion="off"] .snowbank__pass {
   display: none !important;
 }
 
+/* Header navigation links type letter-by-letter on hover in React. Keep the
+ * full label visible and hide the animated live layer so every link behaves
+ * like the static "Главная" link. */
+html[data-cvo-motion="off"] .hd-type .hd-type__ghost {
+  visibility: visible !important;
+}
+
+html[data-cvo-motion="off"] .hd-type .hd-type__live {
+  display: none !important;
+}
+
 /* Keep loading feedback alive when decorative motion is off. */
 html[data-cvo-motion="off"] .lp .animate-spin,
 html[data-cvo-motion="off"] .lp .lucide-loader-circle,

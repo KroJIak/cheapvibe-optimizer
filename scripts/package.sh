@@ -24,3 +24,7 @@ zip -q -r "$ZIP_PATH" \
 
 echo "Built $ZIP_PATH"
 unzip -l "$ZIP_PATH" | tail -n +2
+
+XPI_PATH="${ZIP_PATH%.zip}.xpi"
+cp "$ZIP_PATH" "$XPI_PATH"
+echo "Built $XPI_PATH"

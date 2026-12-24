@@ -16,7 +16,7 @@
   <img alt="Без зависимостей" src="https://img.shields.io/badge/%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8-0-16a34a?style=for-the-badge">
   <img alt="Без телеметрии" src="https://img.shields.io/badge/%D1%82%D0%B5%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F-none-111111?style=for-the-badge">
   <img alt="Лицензия MIT" src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-16a34a?style=for-the-badge">
-  <img alt="Версия 0.3.0" src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-0.3.0-111111?style=for-the-badge">
+  <img alt="Версия 0.4.0" src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-0.4.0-111111?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -69,6 +69,7 @@
 | --- | --- |
 | **Главный переключатель** | Один тумблер со значком запуска включает и выключает оптимизацию. |
 | **Кнопка «Главная»** | Добавляет **Главная** перед **Модели** в шапку сайта; отключается в **Дополнительных настройках**. |
+| **Статичная навигация** | Убирает побуквенную анимацию ссылок в шапке при наведении; все ссылки статичны, как **Главная**. |
 | **Переключатель снега** | Снежинка в шапке сайта; выбор запоминается между перезагрузками. |
 | **Дополнительные настройки** | Нативный сворачиваемый блок: Главная, снег, анимации, тяжёлые эффекты, пауза в фоне. |
 | **Уведомление об изменении сайта** | Закрываемое уведомление в правом нижнем углу со ссылкой на репорт. |
@@ -76,11 +77,11 @@
 
 ## Установка
 
-Скачайте `cheapvibe-optimizer-v0.3.0.zip` из [Releases](https://github.com/KroJIak/cheapvibe-optimizer/releases/latest) и распакуйте в постоянную папку.
+Скачайте `cheapvibe-optimizer-v0.4.0.zip` из [Releases](https://github.com/KroJIak/cheapvibe-optimizer/releases/latest) и распакуйте в постоянную папку.
 
 **Chrome / Chromium / Edge:** откройте `chrome://extensions`, включите **Режим разработчика**, нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
 
-**Firefox:** откройте `about:debugging#/runtime/this-firefox`, нажмите **Загрузить временное дополнение…** и выберите `manifest.json`. Временное дополнение удаляется после перезапуска Firefox; для постоянной установки нужно подписанное дополнение.
+**Firefox:** откройте `about:addons`, нажмите шестерёнку → **Установить дополнение из файла…** и выберите `cheapvibe-optimizer-v0.4.0.xpi`. В Firefox Release/Beta нужно подписанное дополнение; в ESR, Developer Edition или Nightly включите `xpinstall.signatures.required = false` в `about:config` для неподписанной сборки. Временная установка через `about:debugging#/runtime/this-firefox` тоже работает, но не переживает перезапуск.
 
 Либо клонируйте репозиторий и загрузите его корень — `manifest.json` лежит там:
 
@@ -137,7 +138,7 @@ cd cheapvibe-optimizer
 ```bash
 npm run check      # манифест, локали, синтаксис JS, юнит-тесты
 npm test           # только юнит-тесты
-npm run package    # собирает dist/cheapvibe-optimizer-v0.3.0.zip
+npm run package    # собирает dist/cheapvibe-optimizer-v0.4.0.zip
 ```
 
 Ключевые файлы: `manifest.json`, `_locales/`, `src/shared/config.js` (настройки, i18n, профиль сайта), `src/content/` (CSS и скрипт страницы), `src/popup/` (интерфейс), `src/background/` (фоновый service worker).
