@@ -73,6 +73,18 @@ if (typeof globalThis.CVO === 'undefined' && typeof importScripts === 'function'
     }
   }
 
+  function getBaseTitle() {
+    try {
+      if (chrome.i18n && typeof chrome.i18n.getMessage === 'function') {
+        const localized = chrome.i18n.getMessage('actionTitle');
+        if (localized) return localized;
+      }
+    } catch {
+      // Ignore unavailable i18n API.
+    }
+    return 'CheapVibe Optimizer';
+  }
+
   function updateActionState(state) {
     const hasUpdate = Boolean(state && state.status === 'update-available');
     if (hasUpdate) {
@@ -81,14 +93,10 @@ if (typeof globalThis.CVO === 'undefined' && typeof importScripts === 'function'
         color: '#0E0E12',
       });
       safeActionCall(chrome.action.setBadgeText.bind(chrome.action), { text: 'NEW' });
-      safeActionCall(
-        chrome.action.setTitle.bind(chrome.action),
-        { title: `CheapVibe Optimizer — доступно обновление ${state.latestVersion || ''}`.trim() },
-      );
     } else {
       safeActionCall(chrome.action.setBadgeText.bind(chrome.action), { text: '' });
-      safeActionCall(chrome.action.setTitle.bind(chrome.action), { title: 'CheapVibe Optimizer' });
     }
+    safeActionCall(chrome.action.setTitle.bind(chrome.action), { title: getBaseTitle() });
   }
 
   async function fetchLatestRelease() {
@@ -108,18 +116,17 @@ if (typeof globalThis.CVO === 'undefined' && typeof importScripts === 'function'
 
       if (response.status === 404) return { kind: 'no-releases' };
       if (!response.ok) {
-        let reason = `HTTP ${response.status}`;
         if (response.status === 403 || response.status === 429) {
-          reason = 'лимит GitHub API исчерпан';
+          return { kind: 'error', errorCode: 'rate-limit', httpStatus: response.status };
         }
-        return { kind: 'error', error: reason };
+        return { kind: 'error', errorCode: 'http', httpStatus: response.status };
       }
 
       const release = await response.json();
       return { kind: 'release', release };
     } catch (error) {
-      const reason = error && error.name === 'AbortError' ? 'таймаут запроса' : 'сеть недоступна';
-      return { kind: 'error', error: reason };
+      const errorCode = error && error.name === 'AbortError' ? 'timeout' : 'network';
+      return { kind: 'error', errorCode };
     } finally {
       clearTimeout(timer);
     }
@@ -130,7 +137,13 @@ if (typeof globalThis.CVO === 'undefined' && typeof importScripts === 'function'
       return { status: 'no-releases', currentVersion, checkedAt };
     }
     if (result.kind === 'error') {
-      return { status: 'error', currentVersion, checkedAt, error: result.error };
+      return {
+        status: 'error',
+        currentVersion,
+        checkedAt,
+        errorCode: result.errorCode || 'network',
+        httpStatus: result.httpStatus || null,
+      };
     }
 
     const release = result.release || {};
@@ -143,7 +156,7 @@ if (typeof globalThis.CVO === 'undefined' && typeof importScripts === 'function'
         status: 'error',
         currentVersion,
         checkedAt,
-        error: `некорректный тег релиза: ${rawTag || 'пусто'}`,
+        errorCode: 'invalid-tag',
       };
     }
 

@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "CheapVibe Optimizer",
-  "short_name": "CheapVibe Opt",
-  "version": "0.1.0",
-  "description": "Оптимизирует cheapvibecode.ru: убирает снег, лишние анимации и тяжёлые эффекты, следит за совместимостью и обновлениями.",
+  "default_locale": "en",
+  "name": "__MSG_extensionName__",
+  "short_name": "__MSG_extensionShortName__",
+  "version": "0.2.0",
+  "description": "__MSG_extensionDescription__",
   "minimum_chrome_version": "110",
   "homepage_url": "https://github.com/KroJIak/cheapvibe-optimizer",
   "permissions": ["storage", "alarms", "scripting"],
@@ -29,7 +30,7 @@
     }
   },
   "action": {
-    "default_title": "CheapVibe Optimizer",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "src/popup/popup.html",
     "default_icon": {
       "16": "assets/icons/icon16.png",

@@ -72,6 +72,11 @@
   let observerStarted = false;
   let headerMountAllowed = false;
   let headerMountTimer = 0;
+  let pageCheckReady = false;
+  let pageCheckTimer = 0;
+  let incompatibleRetries = 0;
+  let incompatibleSettled = false;
+  let incompatibleRetryTimer = 0;
   let syncTimer = 0;
   let lastHref = '';
   let lastReportKey = '';
@@ -121,6 +126,14 @@
     } catch {
       return 'unknown';
     }
+  }
+
+  function currentLang() {
+    return CVO.resolveLanguage(settings.lang);
+  }
+
+  function t(key, vars) {
+    return CVO.t(key, currentLang(), vars);
   }
 
   /* ---------------------------------------------------------------------- *
@@ -233,11 +246,8 @@
     if (!switchEl) return;
     const on = Boolean(settings.snow);
     switchEl.setAttribute('aria-checked', on ? 'true' : 'false');
-    switchEl.setAttribute(
-      'title',
-      on ? 'Снег включён — нажмите, чтобы выключить' : 'Снег выключен — нажмите, чтобы включить',
-    );
-    switchEl.setAttribute('aria-label', on ? 'Снег включён' : 'Снег выключен');
+    switchEl.setAttribute('title', t(on ? 'snowOnTitle' : 'snowOffTitle'));
+    switchEl.setAttribute('aria-label', t(on ? 'snowOnLabel' : 'snowOffLabel'));
   }
 
   /* ---------------------------------------------------------------------- *
@@ -357,6 +367,7 @@
       buildId: status.buildId || '',
       failedRequired: status.failedRequired || [],
       failedOptional: status.failedOptional || [],
+      lang: currentLang(),
     });
   }
 
@@ -476,6 +487,12 @@
 
   function renderBanner() {
     if (!document.body) return;
+    if (!pageCheckReady) {
+      if (bannerEl && bannerEl.isConnected) bannerEl.remove();
+      bannerKey = '';
+      bannerAction = null;
+      return;
+    }
 
     const buildId = (pageStatus && pageStatus.buildId) || extractBuildId() || 'unknown';
     const updateAvailable = Boolean(
@@ -487,20 +504,18 @@
     if (pageStatus && pageStatus.incompatible && dismissed.buildId !== buildId) {
       model = {
         kind: 'danger',
-        title: 'Расширение может быть неактуальным',
-        text:
-          'Сайт cheapvibecode.ru обновился, и часть оптимизаций может работать некорректно. ' +
-          'Проверьте обновление расширения или сообщите автору.',
-        primary: { label: 'Проверить обновление', url: CVO.RELEASES_URL },
-        secondary: { label: 'Сообщить автору', url: buildReportUrl() },
+        title: t('outdatedTitle'),
+        text: t('bannerOutdatedText'),
+        primary: { label: t('checkUpdate'), url: CVO.RELEASES_URL },
+        secondary: { label: t('reportAuthor'), url: buildReportUrl() },
         dismiss: { type: 'build', value: buildId },
       };
     } else if (updateAvailable && dismissed.updateVersion !== updateState.latestVersion) {
       model = {
         kind: 'info',
-        title: `Доступна новая версия ${updateState.latestVersion}`,
-        text: `Установлена ${updateState.currentVersion || getExtensionVersion()}. Скачайте релиз с GitHub и обновите расширение.`,
-        primary: { label: 'Скачать', url: updateState.releaseUrl || CVO.RELEASES_URL },
+        title: t('bannerUpdateTitle', { version: updateState.latestVersion }),
+        text: t('bannerUpdateText'),
+        primary: { label: t('download'), url: updateState.releaseUrl || CVO.RELEASES_URL },
         secondary: null,
         dismiss: { type: 'update', value: updateState.latestVersion },
       };
@@ -512,12 +527,10 @@
     ) {
       model = {
         kind: 'warn',
-        title: 'Сайт обновился',
-        text:
-          'Расширение пока совместимо с новой версией сайта, но лучше проверить, ' +
-          'нет ли обновления расширения.',
-        primary: { label: 'Проверить обновление', url: CVO.RELEASES_URL },
-        secondary: { label: 'Сообщить автору', url: buildReportUrl() },
+        title: t('siteChangedTitle'),
+        text: t('bannerChangedText'),
+        primary: { label: t('checkUpdate'), url: CVO.RELEASES_URL },
+        secondary: { label: t('reportAuthor'), url: buildReportUrl() },
         dismiss: { type: 'build', value: buildId },
       };
     }
@@ -554,6 +567,8 @@
     if (el.dataset.kind !== model.kind) el.dataset.kind = model.kind;
     setText(el.querySelector('.cvo-banner__title'), model.title);
     setText(el.querySelector('.cvo-banner__text'), model.text);
+    const close = el.querySelector('.cvo-banner__close');
+    if (close) close.setAttribute('aria-label', t('closeNotice'));
 
     const primary = el.querySelector('[data-action="primary"]');
     const secondary = el.querySelector('[data-action="secondary"]');
@@ -593,16 +608,50 @@
     }, delay);
   }
 
+  function schedulePageCheck(delay) {
+    if (pageCheckTimer) clearTimeout(pageCheckTimer);
+    pageCheckTimer = setTimeout(() => {
+      pageCheckTimer = 0;
+      pageCheckReady = true;
+      runSyncNow();
+    }, delay);
+  }
+
+  function resetPageCheck() {
+    pageCheckReady = false;
+    incompatibleRetries = 0;
+    incompatibleSettled = false;
+    pageStatus = null;
+    if (incompatibleRetryTimer) {
+      clearTimeout(incompatibleRetryTimer);
+      incompatibleRetryTimer = 0;
+    }
+  }
+
   function syncNow() {
     lastHref = location.href;
     applyAll();
     if (headerMountAllowed) ensureHeaderSwitch();
 
-    if (document.readyState !== 'loading' && document.body) {
+    if (pageCheckReady && document.readyState !== 'loading' && document.body) {
       const nextStatus = evaluatePageStatus();
       if (nextStatus) {
-        pageStatus = nextStatus;
-        reportPageStatus(nextStatus);
+        if (nextStatus.incompatible && !incompatibleSettled && incompatibleRetries < 2) {
+          // The app shell may still be hydrating; give it another moment before
+          // telling the user that the extension is outdated.
+          incompatibleRetries += 1;
+          pageStatus = null;
+          if (incompatibleRetryTimer) clearTimeout(incompatibleRetryTimer);
+          incompatibleRetryTimer = setTimeout(() => {
+            incompatibleRetryTimer = 0;
+            if (pageCheckReady) runSyncNow();
+          }, 800);
+        } else {
+          incompatibleRetries = 0;
+          incompatibleSettled = Boolean(nextStatus.incompatible);
+          pageStatus = nextStatus;
+          reportPageStatus(nextStatus);
+        }
       }
       renderBanner();
     }
@@ -664,7 +713,10 @@
     const observer = new MutationObserver((mutations) => {
       if (location.href !== lastHref) {
         lastHref = location.href;
+        resetPageCheck();
+        renderBanner();
         scheduleSync(60);
+        schedulePageCheck(600);
         return;
       }
 
@@ -726,10 +778,15 @@
 
     if (document.readyState === 'complete') {
       allowHeaderMountSoon();
+      schedulePageCheck(200);
     } else {
       window.addEventListener('load', allowHeaderMountSoon, { once: true });
-      // Fallback for pages whose load event is delayed by a slow resource.
+      window.addEventListener('load', () => schedulePageCheck(250), { once: true });
+      // Fallbacks for pages whose load event is delayed by a slow resource.
       setTimeout(allowHeaderMountSoon, 2500);
+      setTimeout(() => {
+        if (!pageCheckReady) schedulePageCheck(0);
+      }, 3000);
     }
   }
 

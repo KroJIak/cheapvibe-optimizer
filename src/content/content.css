@@ -201,7 +201,7 @@ html[data-cvo-paused="on"] .lp .cv-hist__spin {
 
 .cvo-banner {
   position: fixed;
-  left: 16px;
+  right: 16px;
   bottom: 16px;
   z-index: 9999;
   display: flex;

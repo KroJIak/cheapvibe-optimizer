@@ -1,5 +1,5 @@
 /*
- * CheapVibe Optimizer — shared configuration and pure helpers.
+ * CheapVibe Optimizer — shared configuration, localization and pure helpers.
  *
  * Loaded as a classic script in the content script, popup and service worker.
  * The file intentionally has no build step and no external dependencies.
@@ -8,6 +8,7 @@
   'use strict';
 
   const GITHUB_REPO = 'KroJIak/cheapvibe-optimizer';
+  const GITHUB_AUTHOR = 'https://github.com/KroJIak';
   const RELEASES_URL = `https://github.com/${GITHUB_REPO}/releases/latest`;
   const ISSUES_URL = `https://github.com/${GITHUB_REPO}/issues`;
 
@@ -23,6 +24,8 @@
    * working as soon as it is installed. Snow is off by default because the
    * animated snow scene is one of the heaviest parts of the site; the header
    * switch and popup let the user turn it back on and remember the choice.
+   *
+   * `lang` is "auto" (browser UI language), "ru" or "en".
    */
   const DEFAULTS = Object.freeze({
     enabled: true,
@@ -30,6 +33,7 @@
     disableAnimations: true,
     disableHeavyEffects: true,
     pauseInBackground: true,
+    lang: 'auto',
   });
 
   const UPDATE_ALARM = 'cvo-update-check';
@@ -79,16 +83,215 @@
     }),
   });
 
+  /* ---------------------------------------------------------------------- *
+   * Localization (ru / en)
+   * ---------------------------------------------------------------------- */
+
+  const I18N = Object.freeze({
+    ru: Object.freeze({
+      appTagline: 'Лёгкий и быстрый cheapvibecode.ru',
+      language: 'Язык',
+      langAuto: 'Авто',
+      optimization: 'Оптимизация',
+      extraSettings: 'Дополнительные настройки',
+      snowTitle: 'Снег и гирлянды',
+      snowDesc: 'Показывать зимние эффекты на сайте',
+      animationsTitle: 'Декоративные анимации',
+      animationsDesc: 'Отключить постоянные движения и переходы',
+      heavyTitle: 'Тяжёлые эффекты',
+      heavyDesc: 'Убрать blur, backdrop-filter и свечение',
+      pauseTitle: 'Пауза в фоне',
+      pauseDesc: 'Останавливать анимации в неактивной вкладке',
+      updatesTitle: 'Обновления',
+      updatesChecking: 'Проверяем обновления…',
+      updatesUpToDate: 'Установлена последняя версия.',
+      updatesAvailable: 'Доступна версия v{version}.',
+      updatesNoReleases: 'Релизов пока нет.',
+      updatesError: 'Не удалось проверить обновления.',
+      updatesErrorRateLimit: 'Превышен лимит GitHub API. Попробуйте позже.',
+      updatesErrorTimeout: 'Превышено время ожидания.',
+      updatesErrorNetwork: 'Нет связи с GitHub.',
+      updatesErrorHttp: 'Ошибка GitHub (HTTP {status}).',
+      updatesErrorInvalidTag: 'Некорректный релиз на GitHub.',
+      updatesErrorBackground: 'Фоновый процесс недоступен.',
+      check: 'Проверить',
+      checking: 'Проверяем…',
+      download: 'Скачать',
+      reportIssue: 'Сообщить о проблеме',
+      noTelemetry: 'Без телеметрии',
+      siteChangedTitle: 'Сайт обновился',
+      siteChangedText: 'Расширение пока совместимо, но лучше проверить обновление.',
+      outdatedTitle: 'Расширение может быть неактуальным',
+      outdatedText: 'Сайт обновился — часть оптимизаций может работать некорректно.',
+      checkUpdate: 'Проверить обновление',
+      reportAuthor: 'Сообщить автору',
+      bannerOutdatedText:
+        'Сайт cheapvibecode.ru изменился, и часть оптимизаций может работать некорректно. ' +
+        'Проверьте обновление расширения или сообщите автору.',
+      bannerChangedText:
+        'Расширение пока совместимо с новой версией сайта, но лучше проверить, нет ли обновления.',
+      bannerUpdateText: 'Скачайте релиз на GitHub и обновите расширение.',
+      bannerUpdateTitle: 'Доступна новая версия {version}',
+      closeNotice: 'Закрыть уведомление',
+      snowOnTitle: 'Снег включён — нажмите, чтобы выключить',
+      snowOffTitle: 'Снег выключен — нажмите, чтобы включить',
+      snowOnLabel: 'Снег включён',
+      snowOffLabel: 'Снег выключен',
+      issueTitle: 'CheapVibe Optimizer: сайт cheapvibecode.ru обновился',
+      issueWhatHappened: '### Что случилось',
+      issueWhatHappenedText: 'Сайт cheapvibecode.ru изменился, и расширению может понадобиться обновление.',
+      issueDiagnostics: '### Диагностика',
+      issueVersion: 'Версия расширения',
+      issueStatus: 'Статус проверки',
+      issueBuildId: 'Build ID сайта',
+      issuePage: 'Страница',
+      issueFailedRequired: 'Не прошли обязательные проверки',
+      issueFailedOptional: 'Не прошли необязательные проверки',
+      issueCheckedAt: 'Дата проверки',
+      issueDetails: '### Дополнительно',
+      issueNotDefined: 'не определён',
+      issueNotSpecified: 'не указана',
+      issueNone: 'нет',
+    }),
+    en: Object.freeze({
+      appTagline: 'Light and fast cheapvibecode.ru',
+      language: 'Language',
+      langAuto: 'Auto',
+      optimization: 'Optimization',
+      extraSettings: 'Additional settings',
+      snowTitle: 'Snow and garlands',
+      snowDesc: 'Show winter effects on the site',
+      animationsTitle: 'Decorative animations',
+      animationsDesc: 'Stop constant motion and transitions',
+      heavyTitle: 'Heavy effects',
+      heavyDesc: 'Remove blur, backdrop-filter and glows',
+      pauseTitle: 'Pause in background',
+      pauseDesc: 'Pause animations in inactive tabs',
+      updatesTitle: 'Updates',
+      updatesChecking: 'Checking for updates…',
+      updatesUpToDate: 'You have the latest version.',
+      updatesAvailable: 'Version v{version} is available.',
+      updatesNoReleases: 'No releases yet.',
+      updatesError: 'Could not check for updates.',
+      updatesErrorRateLimit: 'GitHub API rate limit reached. Try again later.',
+      updatesErrorTimeout: 'Request timed out.',
+      updatesErrorNetwork: 'Could not reach GitHub.',
+      updatesErrorHttp: 'GitHub error (HTTP {status}).',
+      updatesErrorInvalidTag: 'Invalid release tag on GitHub.',
+      updatesErrorBackground: 'Background process is unavailable.',
+      check: 'Check',
+      checking: 'Checking…',
+      download: 'Download',
+      reportIssue: 'Report an issue',
+      noTelemetry: 'No telemetry',
+      siteChangedTitle: 'The site has changed',
+      siteChangedText: 'The extension still works, but check for an update.',
+      outdatedTitle: 'The extension may be outdated',
+      outdatedText: 'The site has changed — some optimizations may not work correctly.',
+      checkUpdate: 'Check for updates',
+      reportAuthor: 'Report to the author',
+      bannerOutdatedText:
+        'cheapvibecode.ru has changed and some optimizations may not work correctly. ' +
+        'Check for an update or report it to the author.',
+      bannerChangedText:
+        'The extension still works with the new site version, but it is worth checking for an update.',
+      bannerUpdateText: 'Download the release on GitHub and update the extension.',
+      bannerUpdateTitle: 'Version {version} is available',
+      closeNotice: 'Close notification',
+      snowOnTitle: 'Snow is on — click to turn off',
+      snowOffTitle: 'Snow is off — click to turn on',
+      snowOnLabel: 'Snow on',
+      snowOffLabel: 'Snow off',
+      issueTitle: 'CheapVibe Optimizer: cheapvibecode.ru has changed',
+      issueWhatHappened: '### What happened',
+      issueWhatHappenedText: 'cheapvibecode.ru has changed and the extension may need an update.',
+      issueDiagnostics: '### Diagnostics',
+      issueVersion: 'Extension version',
+      issueStatus: 'Check status',
+      issueBuildId: 'Site build ID',
+      issuePage: 'Page',
+      issueFailedRequired: 'Failed required checks',
+      issueFailedOptional: 'Failed optional checks',
+      issueCheckedAt: 'Checked at',
+      issueDetails: '### Additional details',
+      issueNotDefined: 'not detected',
+      issueNotSpecified: 'not specified',
+      issueNone: 'none',
+    }),
+  });
+
+  /**
+   * Resolve the UI language from a user preference ("auto", "ru", "en") and
+   * the browser UI language. Auto follows the browser; Russian browsers get
+   * Russian, everything else gets English.
+   * @param {unknown} pref
+   * @param {string} [browserLanguage]
+   * @returns {'ru'|'en'}
+   */
+  function resolveLanguage(pref, browserLanguage) {
+    if (pref === 'ru' || pref === 'en') return pref;
+
+    let raw = typeof browserLanguage === 'string' ? browserLanguage : '';
+    if (!raw) {
+      try {
+        if (
+          typeof chrome !== 'undefined' &&
+          chrome.i18n &&
+          typeof chrome.i18n.getUILanguage === 'function'
+        ) {
+          raw = chrome.i18n.getUILanguage() || '';
+        }
+      } catch {
+        // Ignore unavailable i18n API.
+      }
+    }
+    if (!raw && typeof navigator !== 'undefined') {
+      raw = navigator.language || (Array.isArray(navigator.languages) ? navigator.languages[0] : '') || '';
+    }
+    return String(raw).toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  }
+
+  /**
+   * Translate a message key. Missing keys fall back to English, then the key.
+   * @param {string} key
+   * @param {'ru'|'en'} [lang]
+   * @param {Record<string, string|number>} [vars]
+   * @returns {string}
+   */
+  function t(key, lang, vars) {
+    const dictionary = lang === 'ru' ? I18N.ru : I18N.en;
+    let value = Object.prototype.hasOwnProperty.call(dictionary, key)
+      ? dictionary[key]
+      : Object.prototype.hasOwnProperty.call(I18N.en, key)
+        ? I18N.en[key]
+        : key;
+
+    if (vars && typeof vars === 'object') {
+      for (const [name, replacement] of Object.entries(vars)) {
+        value = value.replace(new RegExp(`\\{${name}\\}`, 'g'), String(replacement));
+      }
+    }
+    return value;
+  }
+
+  /* ---------------------------------------------------------------------- *
+   * Settings and versions
+   * ---------------------------------------------------------------------- */
+
   /**
    * Merge stored settings with defaults, ignoring unknown keys and bad types.
    * @param {unknown} raw
-   * @returns {{enabled:boolean,snow:boolean,disableAnimations:boolean,disableHeavyEffects:boolean,pauseInBackground:boolean}}
+   * @returns {{enabled:boolean,snow:boolean,disableAnimations:boolean,disableHeavyEffects:boolean,pauseInBackground:boolean,lang:'auto'|'ru'|'en'}}
    */
   function normalizeSettings(raw) {
     const result = { ...DEFAULTS };
     if (!raw || typeof raw !== 'object') return result;
     for (const key of Object.keys(DEFAULTS)) {
-      if (typeof raw[key] === 'boolean') result[key] = raw[key];
+      if (key === 'lang') {
+        if (raw.lang === 'auto' || raw.lang === 'ru' || raw.lang === 'en') result.lang = raw.lang;
+      } else if (typeof raw[key] === 'boolean') {
+        result[key] = raw[key];
+      }
     }
     return result;
   }
@@ -157,6 +360,10 @@
   function isNewerVersion(latest, current) {
     return compareSemver(latest, current) === 1;
   }
+
+  /* ---------------------------------------------------------------------- *
+   * Site compatibility
+   * ---------------------------------------------------------------------- */
 
   /**
    * Classify the current page against the known site profile.
@@ -230,17 +437,6 @@
   }
 
   /**
-   * Human-readable status labels used by popup and banner.
-   */
-  const SITE_STATUS_LABELS = Object.freeze({
-    unknown: 'Версия сайта не определена',
-    compatible: 'Сайт совместим с расширением',
-    incompatible: 'Похоже, расширение устарело',
-    'site-updated-compatible': 'Сайт обновился — расширение пока совместимо',
-    'site-updated-incompatible': 'Сайт обновился — расширение может быть неактуальным',
-  });
-
-  /**
    * Build a prefilled GitHub issue URL for reporting a site update or a bug.
    * @param {object} input
    * @returns {string}
@@ -255,25 +451,34 @@
       failedRequired = [],
       failedOptional = [],
       details = '',
+      lang = 'ru',
     } = input;
+    const l = lang === 'en' ? 'en' : 'ru';
 
-    const title = 'CheapVibe Optimizer: сайт cheapvibecode.ru обновился';
+    const title = t('issueTitle', l);
+    const failedRequiredText = failedRequired.length
+      ? failedRequired.map((id) => `\`${id}\``).join(', ')
+      : t('issueNone', l);
+    const failedOptionalText = failedOptional.length
+      ? failedOptional.map((id) => `\`${id}\``).join(', ')
+      : t('issueNone', l);
+
     const lines = [
-      '### Что случилось',
-      'Сайт cheapvibecode.ru изменился, и расширению может понадобиться обновление.',
+      t('issueWhatHappened', l),
+      t('issueWhatHappenedText', l),
       '',
-      '### Диагностика',
-      `- Версия расширения: \`${version}\``,
-      `- Статус проверки: \`${status}\``,
-      `- Build ID сайта: \`${buildId || 'не определён'}\``,
-      `- Страница: \`${url || 'не указана'}\``,
-      `- Не прошли обязательные проверки: ${failedRequired.length ? failedRequired.map((id) => `\`${id}\``).join(', ') : 'нет'}`,
-      `- Не прошли необязательные проверки: ${failedOptional.length ? failedOptional.map((id) => `\`${id}\``).join(', ') : 'нет'}`,
-      `- Дата проверки: \`${new Date().toISOString()}\``,
+      t('issueDiagnostics', l),
+      `- ${t('issueVersion', l)}: \`${version}\``,
+      `- ${t('issueStatus', l)}: \`${status}\``,
+      `- ${t('issueBuildId', l)}: \`${buildId || t('issueNotDefined', l)}\``,
+      `- ${t('issuePage', l)}: \`${url || t('issueNotSpecified', l)}\``,
+      `- ${t('issueFailedRequired', l)}: ${failedRequiredText}`,
+      `- ${t('issueFailedOptional', l)}: ${failedOptionalText}`,
+      `- ${t('issueCheckedAt', l)}: \`${new Date().toISOString()}\``,
     ];
 
     if (details) {
-      lines.push('', '### Дополнительно', String(details).slice(0, 2000));
+      lines.push('', t('issueDetails', l), String(details).slice(0, 2000));
     }
 
     const body = lines.join('\n');
@@ -282,6 +487,7 @@
 
   const api = {
     GITHUB_REPO,
+    GITHUB_AUTHOR,
     RELEASES_URL,
     ISSUES_URL,
     STORAGE_KEYS,
@@ -290,7 +496,9 @@
     UPDATE_INTERVAL_MINUTES,
     UPDATE_REQUEST_TIMEOUT_MS,
     SITE_PROFILE,
-    SITE_STATUS_LABELS,
+    I18N,
+    resolveLanguage,
+    t,
     normalizeSettings,
     parseVersion,
     compareSemver,

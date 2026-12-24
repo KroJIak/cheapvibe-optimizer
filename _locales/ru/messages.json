@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "CheapVibe Optimizer"
+  },
+  "extensionShortName": {
+    "message": "CheapVibe Opt"
+  },
+  "extensionDescription": {
+    "message": "Делает cheapvibecode.ru легче: переключатель снега, меньше анимаций, без тяжёлых эффектов."
+  },
+  "actionTitle": {
+    "message": "CheapVibe Optimizer"
+  }
+}

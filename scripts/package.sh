@@ -16,6 +16,7 @@ rm -f "$ZIP_PATH"
 # and runtime icons. Docs, tests and repository metadata stay on GitHub.
 zip -q -r "$ZIP_PATH" \
   manifest.json \
+  _locales \
   src \
   assets/icons \
   LICENSE \

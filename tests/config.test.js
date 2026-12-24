@@ -13,6 +13,7 @@ test('defaults enable optimization and hide snow', () => {
   assert.equal(settings.disableAnimations, true);
   assert.equal(settings.disableHeavyEffects, true);
   assert.equal(settings.pauseInBackground, true);
+  assert.equal(settings.lang, 'auto');
 });
 
 test('normalizeSettings merges valid booleans and ignores junk', () => {
@@ -22,12 +23,42 @@ test('normalizeSettings merges valid booleans and ignores junk', () => {
     disableAnimations: 'yes',
     unknownKey: true,
     pauseInBackground: false,
+    lang: 'de',
   });
   assert.equal(settings.enabled, false);
   assert.equal(settings.snow, true);
   assert.equal(settings.disableAnimations, CVO.DEFAULTS.disableAnimations);
   assert.equal(settings.pauseInBackground, false);
+  assert.equal(settings.lang, 'auto');
   assert.equal('unknownKey' in settings, false);
+});
+
+test('normalizeSettings accepts supported languages only', () => {
+  assert.equal(CVO.normalizeSettings({ lang: 'ru' }).lang, 'ru');
+  assert.equal(CVO.normalizeSettings({ lang: 'en' }).lang, 'en');
+  assert.equal(CVO.normalizeSettings({ lang: 'auto' }).lang, 'auto');
+  assert.equal(CVO.normalizeSettings({ lang: 'fr' }).lang, 'auto');
+});
+
+test('resolveLanguage follows browser language in auto mode', () => {
+  assert.equal(CVO.resolveLanguage('auto', 'ru-RU'), 'ru');
+  assert.equal(CVO.resolveLanguage('auto', 'ru'), 'ru');
+  assert.equal(CVO.resolveLanguage('auto', 'en-US'), 'en');
+  assert.equal(CVO.resolveLanguage('auto', 'de-DE'), 'en');
+  assert.equal(CVO.resolveLanguage('ru', 'en-US'), 'ru');
+  assert.equal(CVO.resolveLanguage('en', 'ru-RU'), 'en');
+});
+
+test('translations cover both languages with the same keys', () => {
+  const ruKeys = Object.keys(CVO.I18N.ru).sort();
+  const enKeys = Object.keys(CVO.I18N.en).sort();
+  assert.deepEqual(ruKeys, enKeys);
+  assert.equal(CVO.t('optimization', 'ru'), 'Оптимизация');
+  assert.equal(CVO.t('optimization', 'en'), 'Optimization');
+  assert.equal(CVO.t('extraSettings', 'ru'), 'Дополнительные настройки');
+  assert.equal(CVO.t('extraSettings', 'en'), 'Additional settings');
+  assert.equal(CVO.t('bannerUpdateTitle', 'ru', { version: '0.2.0' }), 'Доступна новая версия 0.2.0');
+  assert.equal(CVO.t('bannerUpdateTitle', 'en', { version: '0.2.0' }), 'Version 0.2.0 is available');
 });
 
 test('parseVersion accepts v-prefixed and prerelease versions', () => {
@@ -175,6 +206,24 @@ test('buildIssueUrl creates a prefilled GitHub issue link', () => {
   assert.match(body, /header/);
   assert.match(body, /winter/);
   assert.match(body, /cheapvibecode\.ru\/portal\/dashboard/);
+});
+
+test('buildIssueUrl supports English diagnostics', () => {
+  const url = CVO.buildIssueUrl({
+    version: '0.2.0',
+    status: 'site-updated-incompatible',
+    url: 'https://cheapvibecode.ru/portal/dashboard',
+    buildId: 'abc123',
+    failedRequired: ['header'],
+    lang: 'en',
+  });
+  const parsed = new URL(url);
+  assert.equal(parsed.searchParams.get('title'), 'CheapVibe Optimizer: cheapvibecode.ru has changed');
+  const body = parsed.searchParams.get('body');
+  assert.match(body, /### Diagnostics/);
+  assert.match(body, /Extension version/);
+  assert.match(body, /0\.2\.0/);
+  assert.match(body, /header/);
 });
 
 test('site profile contains the inspected build id and CSS chunks', () => {

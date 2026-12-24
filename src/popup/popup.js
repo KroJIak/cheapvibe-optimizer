@@ -20,22 +20,14 @@
   let storedSite = null;
   let busy = false;
   let updateRequestInFlight = false;
-  let actionHint = '';
   let extensionVersion = '0.0.0';
 
   const $ = (id) => document.getElementById(id);
 
   const els = {
     version: $('version'),
-    statusCard: $('status-card'),
-    statusTitle: $('status-title'),
-    statusSubtitle: $('status-subtitle'),
-    siteMeta: $('site-meta'),
-    disableBtn: $('disable-btn'),
-    optimizeBtn: $('optimize-btn'),
-    optimizeLabel: $('optimize-label'),
-    optimizeArrow: document.querySelector('.optimize-btn__arrow'),
-    optimizeHint: $('optimize-hint'),
+    langSelect: $('lang-select'),
+    optimizeToggle: $('optimize-toggle'),
     swSnow: $('sw-snow'),
     swAnimations: $('sw-animations'),
     swHeavy: $('sw-heavy'),
@@ -50,6 +42,14 @@
     downloadUpdate: $('download-update'),
     reportLink: $('report-link'),
   };
+
+  function currentLang() {
+    return CVO.resolveLanguage(settings.lang);
+  }
+
+  function t(key, vars) {
+    return CVO.t(key, currentLang(), vars);
+  }
 
   /* ---------------------------------------------------------------------- *
    * Chrome API wrappers
@@ -144,17 +144,6 @@
     return typeof url === 'string' && SITE_RE.test(url);
   }
 
-  function openUrl(url) {
-    if (!url) return;
-    callApi(chrome.tabs.create.bind(chrome.tabs), { url }).catch(() => {
-      try {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } catch {
-        // Nothing else to do.
-      }
-    });
-  }
-
   /**
    * Call an extension API that may be promise-based (Chrome) or callback-based
    * (Firefox's chrome.* namespace), with a safety timeout so the popup never
@@ -184,6 +173,17 @@
         }
       } catch (error) {
         finish(reject, error);
+      }
+    });
+  }
+
+  function openUrl(url) {
+    if (!url) return;
+    callApi(chrome.tabs.create.bind(chrome.tabs), { url }).catch(() => {
+      try {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } catch {
+        // Nothing else to do.
       }
     });
   }
@@ -237,48 +237,22 @@
     await storageSet({ [STORAGE_KEYS.settings]: settings });
   }
 
-  async function applySettingsToPage(patch) {
-    actionHint = '';
-    await persistSettings(patch);
-    if (page) {
-      const response = await sendToTab({ type: 'CVO_APPLY_SETTINGS', settings });
-      if (response && response.ok) page = response;
-    }
-    render();
+  async function pushSettingsToPage() {
+    if (!page) return;
+    const response = await sendToTab({ type: 'CVO_APPLY_SETTINGS', settings });
+    if (response && response.ok) page = response;
   }
 
-  async function toggleSetting(key) {
-    if (busy) return;
-    await applySettingsToPage({ [key]: !settings[key] });
-  }
-
-  async function runOptimize() {
+  async function toggleOptimization() {
     if (busy) return;
     busy = true;
-    actionHint = '';
+    await persistSettings({ enabled: !settings.enabled });
     render();
 
     try {
-      if (!page) page = await ensureContent();
-      if (!page) {
-        actionHint = 'Не удалось подключиться к странице. Обновите вкладку cheapvibecode.ru и попробуйте снова.';
-        return;
-      }
-
-      settings = CVO.normalizeSettings({ ...settings, enabled: true });
-      await storageSet({ [STORAGE_KEYS.settings]: settings });
-
-      let response = await sendToTab({ type: 'CVO_RUN_OPTIMIZE', settings });
-      if (!response || !response.ok) {
-        page = await ensureContent();
-        response = page ? await sendToTab({ type: 'CVO_RUN_OPTIMIZE', settings }) : null;
-      }
-
-      if (response && response.ok) {
-        page = response;
-        actionHint = 'Готово: оптимизация применена.';
-      } else {
-        actionHint = 'Не удалось применить настройки. Обновите вкладку и попробуйте снова.';
+      if (isSiteUrl(tab && tab.url)) {
+        if (!page) page = await ensureContent();
+        await pushSettingsToPage();
       }
     } finally {
       busy = false;
@@ -286,28 +260,33 @@
     }
   }
 
-  async function disableOptimization() {
+  async function toggleSetting(key) {
     if (busy) return;
-    await applySettingsToPage({ enabled: false });
-    actionHint = 'Оптимизация выключена — анимации и эффекты как на сайте.';
+    await persistSettings({ [key]: !settings[key] });
+    if (page) await pushSettingsToPage();
+    render();
+  }
+
+  async function changeLanguage() {
+    await persistSettings({ lang: els.langSelect.value });
+    if (page) await pushSettingsToPage();
     render();
   }
 
   async function requestUpdateCheck(force) {
     if (updateRequestInFlight) return;
     updateRequestInFlight = true;
-    if (force) actionHint = '';
     renderUpdate();
 
     try {
       const response = await sendToBackground({ type: 'CVO_CHECK_UPDATES', force: Boolean(force) });
       if (response && response.ok && response.state) {
         updateState = response.state;
-      } else if (force) {
+      } else {
         updateState = {
           status: 'error',
           currentVersion: extensionVersion,
-          error: response && response.error ? response.error : 'фоновый процесс недоступен',
+          errorCode: 'background',
           checkedAt: Date.now(),
         };
       }
@@ -325,11 +304,29 @@
     if (el && el.textContent !== text) el.textContent = text;
   }
 
+  function applyStaticTranslations() {
+    document.documentElement.lang = currentLang();
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      setText(el, t(el.dataset.i18n));
+    });
+  }
+
+  function renderToggle() {
+    els.optimizeToggle.setAttribute('aria-checked', settings.enabled ? 'true' : 'false');
+    els.optimizeToggle.setAttribute('aria-label', t('optimization'));
+    els.optimizeToggle.disabled = busy;
+  }
+
   function renderSwitches() {
     els.swSnow.setAttribute('aria-checked', settings.snow ? 'true' : 'false');
     els.swAnimations.setAttribute('aria-checked', settings.disableAnimations ? 'true' : 'false');
     els.swHeavy.setAttribute('aria-checked', settings.disableHeavyEffects ? 'true' : 'false');
     els.swPause.setAttribute('aria-checked', settings.pauseInBackground ? 'true' : 'false');
+
+    els.swSnow.setAttribute('aria-label', t('snowTitle'));
+    els.swAnimations.setAttribute('aria-label', t('animationsTitle'));
+    els.swHeavy.setAttribute('aria-label', t('heavyTitle'));
+    els.swPause.setAttribute('aria-label', t('pauseTitle'));
   }
 
   function buildReportUrl() {
@@ -341,89 +338,8 @@
       buildId: status.buildId || '',
       failedRequired: status.failedRequired || [],
       failedOptional: status.failedOptional || [],
+      lang: currentLang(),
     });
-  }
-
-  function renderStatus() {
-    const onSite = Boolean(tab && isSiteUrl(tab.url));
-    const active = Boolean(page && settings.enabled);
-    const siteStatus = page && page.siteStatus ? page.siteStatus : null;
-    const changed = Boolean(siteStatus && siteStatus.changed);
-    const incompatible = Boolean(siteStatus && siteStatus.incompatible);
-
-    els.statusCard.dataset.state = 'loading';
-    els.disableBtn.classList.add('hidden');
-    els.optimizeBtn.disabled = true;
-    els.optimizeBtn.dataset.active = 'false';
-    els.optimizeLabel.textContent = 'Оптимизировать';
-    if (els.optimizeArrow) els.optimizeArrow.textContent = '→';
-
-    if (!onSite) {
-      els.statusCard.dataset.state = 'idle';
-      setText(els.statusTitle, 'Откройте cheapvibecode.ru');
-      setText(els.statusSubtitle, 'Расширение работает только на этом сайте');
-      setText(els.siteMeta, 'Настройки сохранятся и применятся при открытии сайта');
-      setText(els.optimizeHint, 'Откройте cheapvibecode.ru, чтобы запустить оптимизацию.');
-      return;
-    }
-
-    if (!page) {
-      els.statusCard.dataset.state = 'warn';
-      setText(els.statusTitle, 'Не удалось подключиться к странице');
-      setText(els.statusSubtitle, 'Обновите вкладку cheapvibecode.ru и попробуйте снова');
-      setText(els.siteMeta, tab.url || 'cheapvibecode.ru');
-      els.optimizeBtn.disabled = false;
-      setText(els.optimizeHint, 'Нажмите «Оптимизировать», чтобы попробовать снова.');
-      return;
-    }
-
-    els.optimizeBtn.disabled = busy;
-    els.optimizeBtn.dataset.active = active ? 'true' : 'false';
-    els.optimizeLabel.textContent = active ? 'Оптимизация активна' : 'Оптимизировать';
-    if (els.optimizeArrow) els.optimizeArrow.textContent = active ? '✓' : '→';
-
-    if (incompatible) {
-      els.statusCard.dataset.state = 'danger';
-      setText(els.statusTitle, 'Расширение может быть неактуальным');
-      setText(els.statusSubtitle, 'Сайт изменился — проверьте обновление');
-    } else if (active) {
-      els.statusCard.dataset.state = changed ? 'warn' : 'active';
-      setText(els.statusTitle, 'Оптимизация активна');
-      setText(
-        els.statusSubtitle,
-        changed ? 'Сайт обновился — расширение пока совместимо' : 'Анимации и тяжёлые эффекты отключены',
-      );
-    } else {
-      els.statusCard.dataset.state = 'idle';
-      setText(els.statusTitle, 'Оптимизация выключена');
-      setText(els.statusSubtitle, 'Анимации и эффекты работают как на сайте');
-    }
-
-    const buildShort = siteStatus && siteStatus.buildId ? `сборка ${siteStatus.buildId.slice(0, 10)}…` : 'сборка не определена';
-    const snowLabel = settings.snow ? 'снег включён' : 'снег выключен';
-    const failed = siteStatus && siteStatus.failedRequired && siteStatus.failedRequired.length
-      ? ` · не прошли: ${siteStatus.failedRequired.join(', ')}`
-      : '';
-    setText(els.siteMeta, `cheapvibecode.ru · ${buildShort} · ${snowLabel}${failed}`);
-
-    if (settings.enabled) {
-      els.disableBtn.classList.remove('hidden');
-      els.disableBtn.disabled = busy;
-    }
-
-    if (actionHint) {
-      setText(els.optimizeHint, actionHint);
-    } else if (busy) {
-      setText(els.optimizeHint, 'Применяем настройки…');
-    } else if (active) {
-      setText(
-        els.optimizeHint,
-        `Оптимизация работает: анимации ${settings.disableAnimations ? 'выключены' : 'включены'}, ` +
-          `blur ${settings.disableHeavyEffects ? 'убран' : 'оставлен'}.`,
-      );
-    } else {
-      setText(els.optimizeHint, 'Включит лёгкий режим без лишних анимаций, blur и фоновой нагрузки.');
-    }
   }
 
   function renderNotice() {
@@ -435,62 +351,68 @@
 
     els.notice.classList.remove('hidden');
     els.notice.dataset.kind = siteStatus.incompatible ? 'danger' : 'warn';
+    setText(els.noticeTitle, t(siteStatus.incompatible ? 'outdatedTitle' : 'siteChangedTitle'));
+    setText(els.noticeText, t(siteStatus.incompatible ? 'outdatedText' : 'siteChangedText'));
+  }
 
-    if (siteStatus.incompatible) {
-      setText(els.noticeTitle, 'Расширение может быть неактуальным');
-      setText(
-        els.noticeText,
-        'Сборка сайта изменилась, и часть оптимизаций может работать некорректно. Проверьте обновление расширения или сообщите автору.',
-      );
-    } else {
-      setText(els.noticeTitle, 'Сайт обновился');
-      setText(
-        els.noticeText,
-        'Расширение пока совместимо с новой сборкой сайта, но лучше проверить, нет ли новой версии расширения.',
-      );
+  function updateErrorText(state) {
+    switch (state && state.errorCode) {
+      case 'rate-limit':
+        return t('updatesErrorRateLimit');
+      case 'timeout':
+        return t('updatesErrorTimeout');
+      case 'network':
+        return t('updatesErrorNetwork');
+      case 'http':
+        return t('updatesErrorHttp', { status: (state && state.httpStatus) || '?' });
+      case 'invalid-tag':
+        return t('updatesErrorInvalidTag');
+      case 'background':
+        return t('updatesErrorBackground');
+      default:
+        return t('updatesError');
     }
   }
 
   function renderUpdate() {
     els.checkUpdates.disabled = updateRequestInFlight;
-    els.checkUpdates.textContent = updateRequestInFlight ? 'Проверяем…' : 'Проверить';
+    setText(els.checkUpdates, updateRequestInFlight ? t('checking') : t('check'));
     els.downloadUpdate.classList.add('hidden');
     els.downloadUpdate.href = CVO.RELEASES_URL;
 
     if (!updateState) {
-      setText(els.updateText, updateRequestInFlight ? 'Проверяем GitHub Releases…' : 'Проверка обновлений ещё не выполнялась.');
+      setText(els.updateText, t('updatesChecking'));
       return;
     }
 
     switch (updateState.status) {
       case 'update-available': {
-        setText(
-          els.updateText,
-          `Доступна версия v${updateState.latestVersion} (у вас v${updateState.currentVersion || extensionVersion}).`,
-        );
+        setText(els.updateText, t('updatesAvailable', { version: updateState.latestVersion }));
         els.downloadUpdate.href = updateState.releaseUrl || CVO.RELEASES_URL;
         els.downloadUpdate.classList.remove('hidden');
         break;
       }
       case 'up-to-date':
-        setText(els.updateText, `Установлена последняя версия (v${updateState.currentVersion || extensionVersion}).`);
+        setText(els.updateText, t('updatesUpToDate'));
         break;
       case 'no-releases':
-        setText(els.updateText, 'Релизов пока нет — установлена версия из репозитория.');
+        setText(els.updateText, t('updatesNoReleases'));
         break;
       case 'error':
-        setText(els.updateText, `Не удалось проверить обновления: ${updateState.error || 'неизвестная ошибка'}.`);
+        setText(els.updateText, updateErrorText(updateState));
         break;
       default:
-        setText(els.updateText, 'Проверяем GitHub Releases…');
+        setText(els.updateText, t('updatesChecking'));
     }
   }
 
   function render() {
+    applyStaticTranslations();
+    renderToggle();
     renderSwitches();
-    renderStatus();
     renderNotice();
     renderUpdate();
+    els.langSelect.value = settings.lang;
     els.reportLink.href = buildReportUrl();
   }
 
@@ -499,8 +421,8 @@
    * ---------------------------------------------------------------------- */
 
   function wireEvents() {
-    els.optimizeBtn.addEventListener('click', runOptimize);
-    els.disableBtn.addEventListener('click', disableOptimization);
+    els.optimizeToggle.addEventListener('click', toggleOptimization);
+    els.langSelect.addEventListener('change', changeLanguage);
 
     els.swSnow.addEventListener('click', () => toggleSetting('snow'));
     els.swAnimations.addEventListener('click', () => toggleSetting('disableAnimations'));

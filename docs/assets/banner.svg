@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
   <title id="title">CheapVibe Optimizer</title>
-  <desc id="desc">A lightweight Chrome and Firefox extension that makes cheapvibecode.ru faster: snow toggle, reduced motion, no heavy blur, site update detection and GitHub release checks.</desc>
+  <desc id="desc">A lightweight Chrome and Firefox extension that makes cheapvibecode.ru faster: one switch for optimization, a snow toggle in the site header, and a clean minimal popup.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#111317"/>
@@ -16,9 +16,9 @@
       <stop offset="1" stop-color="#40ffbc" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9bffdf"/>
-      <stop offset="0.45" stop-color="#40ffbc"/>
-      <stop offset="1" stop-color="#1fb87f"/>
+      <stop offset="0" stop-color="#8affd6"/>
+      <stop offset="0.48" stop-color="#40ffbc"/>
+      <stop offset="1" stop-color="#24c88c"/>
     </linearGradient>
     <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#17181d"/>
@@ -50,16 +50,16 @@
     <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="27.25" fill="none" stroke="#f5fbff" stroke-opacity="0.09" stroke-width="1.5"/>
 
     <!-- Left: copy -->
-    <g transform="translate(64 62)">
+    <g transform="translate(64 62)" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif">
       <rect x="0" y="0" width="322" height="30" rx="15" fill="#40ffbc" fill-opacity="0.1" stroke="#40ffbc" stroke-opacity="0.28"/>
       <circle cx="17" cy="15" r="4" fill="#40ffbc"/>
-      <text x="30" y="20" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#83ffd4">UNOFFICIAL EXTENSION · CHROME + FIREFOX</text>
+      <text x="30" y="20" font-size="12" font-weight="700" letter-spacing="1.4" fill="#83ffd4">UNOFFICIAL EXTENSION · CHROME + FIREFOX</text>
 
-      <text x="0" y="94" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-2" fill="#f5fbff">CheapVibe <tspan fill="#40ffbc">Optimizer</tspan></text>
-      <text x="0" y="136" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#f5fbff" fill-opacity="0.64">Makes cheapvibecode.ru lighter and quieter.</text>
-      <text x="0" y="164" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#f5fbff" fill-opacity="0.64">Same site, same features — no snow, no motion noise, no blur.</text>
+      <text x="0" y="94" font-size="54" font-weight="800" letter-spacing="-2" fill="#f5fbff">CheapVibe <tspan fill="#40ffbc">Optimizer</tspan></text>
+      <text x="0" y="136" font-size="20" font-weight="500" fill="#f5fbff" fill-opacity="0.64">Makes cheapvibecode.ru lighter and quieter.</text>
+      <text x="0" y="164" font-size="20" font-weight="500" fill="#f5fbff" fill-opacity="0.64">Same site, same features — no snow, no motion noise, no blur.</text>
 
-      <g font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="650">
+      <g font-size="13" font-weight="650">
         <rect x="0" y="198" width="112" height="34" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.1"/>
         <text x="56" y="220" text-anchor="middle" fill="#f5fbff" fill-opacity="0.82">Snow off</text>
 
@@ -72,72 +72,55 @@
         <rect x="0" y="240" width="172" height="34" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.1"/>
         <text x="86" y="262" text-anchor="middle" fill="#f5fbff" fill-opacity="0.82">Site update alerts</text>
 
-        <rect x="182" y="240" width="184" height="34" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.1"/>
-        <text x="274" y="262" text-anchor="middle" fill="#f5fbff" fill-opacity="0.82">GitHub release checks</text>
+        <rect x="182" y="240" width="146" height="34" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.1"/>
+        <text x="255" y="262" text-anchor="middle" fill="#f5fbff" fill-opacity="0.82">English + Russian</text>
 
-        <rect x="376" y="240" width="146" height="34" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.1"/>
-        <text x="449" y="262" text-anchor="middle" fill="#f5fbff" fill-opacity="0.82">Zero telemetry</text>
+        <rect x="338" y="240" width="146" height="34" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.1"/>
+        <text x="411" y="262" text-anchor="middle" fill="#f5fbff" fill-opacity="0.82">Zero telemetry</text>
       </g>
 
-      <text x="0" y="322" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#f5fbff" fill-opacity="0.38">Manifest V3 · No build step · MIT License</text>
+      <text x="0" y="322" font-size="13" font-weight="600" fill="#f5fbff" fill-opacity="0.38">Manifest V3 · No build step · MIT License</text>
     </g>
 
     <!-- Right: popup mock -->
-    <g transform="translate(790 34)" filter="url(#shadow)">
-      <rect x="0" y="0" width="346" height="352" rx="22" fill="#0d0d10" stroke="#f5fbff" stroke-opacity="0.1"/>
-      <rect x="1" y="1" width="344" height="350" rx="21" fill="url(#card)" fill-opacity="0.7"/>
+    <g transform="translate(790 50)" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" filter="url(#shadow)">
+      <rect x="0" y="0" width="346" height="320" rx="22" fill="#0d0d10" stroke="#f5fbff" stroke-opacity="0.1"/>
+      <rect x="1" y="1" width="344" height="318" rx="21" fill="url(#card)" fill-opacity="0.7"/>
 
-      <!-- brand -->
+      <!-- header -->
       <rect x="18" y="18" width="34" height="34" rx="10" fill="#40ffbc" fill-opacity="0.14" stroke="#40ffbc" stroke-opacity="0.34"/>
       <path d="M38 25 29.5 36.5H36l-1 8.5 8.5-11.5H37l1-8.5Z" fill="#40ffbc" stroke="#40ffbc" stroke-width="1.6" stroke-linejoin="round"/>
-      <text x="62" y="34" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#f5fbff">CheapVibe Optimizer</text>
-      <text x="62" y="49" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#f5fbff" fill-opacity="0.48">Light and fast cheapvibecode.ru</text>
-      <rect x="292" y="21" width="38" height="20" rx="10" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.08"/>
-      <text x="311" y="35" text-anchor="middle" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#f5fbff" fill-opacity="0.6">v0.1.0</text>
+      <text x="62" y="34" font-size="14" font-weight="800" fill="#f5fbff">CheapVibe Optimizer</text>
+      <text x="62" y="49" font-size="10.5" font-weight="500" fill="#f5fbff" fill-opacity="0.48">Light and fast cheapvibecode.ru</text>
+      <rect x="280" y="20" width="48" height="24" rx="8" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.09"/>
+      <text x="304" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#f5fbff" fill-opacity="0.7">EN</text>
 
-      <!-- status -->
-      <rect x="18" y="68" width="310" height="52" rx="12" fill="#f5fbff" fill-opacity="0.045" stroke="#f5fbff" stroke-opacity="0.07"/>
-      <circle cx="35" cy="88" r="4" fill="#40ffbc"/>
-      <circle cx="35" cy="88" r="8" fill="#40ffbc" fill-opacity="0.14"/>
-      <text x="50" y="88" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#f5fbff">Optimization active</text>
-      <text x="50" y="104" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#f5fbff" fill-opacity="0.5">Animations and heavy effects are off</text>
-      <text x="310" y="89" text-anchor="end" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#f5fbff" fill-opacity="0.42">Disable</text>
+      <!-- master toggle -->
+      <rect x="18" y="68" width="310" height="70" rx="14" fill="#f5fbff" fill-opacity="0.045" stroke="#40ffbc" stroke-opacity="0.28"/>
+      <text x="34" y="109" font-size="16" font-weight="800" fill="#f5fbff">Optimization</text>
+      <rect x="242" y="84" width="68" height="38" rx="19" fill="url(#mint)"/>
+      <circle cx="276" cy="103" r="15" fill="#0e0e12"/>
+      <path d="M271 95.5v15l12-7.5-12-7.5Z" fill="#40ffbc"/>
 
-      <!-- big button -->
-      <rect x="18" y="130" width="310" height="46" rx="12" fill="url(#mint)"/>
-      <rect x="18" y="130" width="310" height="46" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
-      <path d="M42 142 33.5 153.5H40l-1 8.5 8.5-11.5H41l1-8.5Z" fill="#0e0e12"/>
-      <text x="62" y="158" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#0e0e12">Optimization active</text>
-      <text x="310" y="158" text-anchor="end" font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#0e0e12">✓</text>
+      <!-- collapsed additional settings -->
+      <rect x="18" y="148" width="310" height="46" rx="12" fill="#121215" stroke="#f5fbff" stroke-opacity="0.07"/>
+      <text x="34" y="176" font-size="12.5" font-weight="750" fill="#f5fbff" fill-opacity="0.56">Additional settings</text>
+      <path d="M300 166l5 5 5-5" fill="none" stroke="#f5fbff" stroke-opacity="0.4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-      <!-- settings -->
-      <rect x="18" y="188" width="310" height="146" rx="12" fill="#121215" stroke="#f5fbff" stroke-opacity="0.07"/>
-      <g font-family="Inter Tight, Inter, Segoe UI, Arial, sans-serif">
-        <text x="32" y="210" font-size="10" font-weight="700" letter-spacing="1" fill="#f5fbff" fill-opacity="0.5">SETTINGS</text>
+      <!-- update card -->
+      <rect x="18" y="204" width="310" height="62" rx="12" fill="#121215" stroke="#f5fbff" stroke-opacity="0.07"/>
+      <text x="34" y="229" font-size="12" font-weight="700" fill="#f5fbff">Updates</text>
+      <text x="34" y="247" font-size="10.5" font-weight="500" fill="#f5fbff" fill-opacity="0.38">You have the latest version.</text>
+      <rect x="248" y="220" width="64" height="28" rx="8" fill="#f5fbff" fill-opacity="0.05" stroke="#f5fbff" stroke-opacity="0.12"/>
+      <text x="280" y="238" text-anchor="middle" font-size="10.5" font-weight="650" fill="#f5fbff">Check</text>
 
-        <text x="32" y="236" font-size="11.5" font-weight="650" fill="#f5fbff">Snow and garlands</text>
-        <text x="32" y="250" font-size="9.5" font-weight="500" fill="#f5fbff" fill-opacity="0.4">Show winter effects on the site</text>
-        <rect x="282" y="232" width="34" height="20" rx="10" fill="#34363a"/>
-        <circle cx="292" cy="242" r="8" fill="#ffffff"/>
-
-        <line x1="32" y1="262" x2="314" y2="262" stroke="#f5fbff" stroke-opacity="0.06"/>
-
-        <text x="32" y="282" font-size="11.5" font-weight="650" fill="#f5fbff">Decorative animations</text>
-        <text x="32" y="296" font-size="9.5" font-weight="500" fill="#f5fbff" fill-opacity="0.4">Stop constant movement and transitions</text>
-        <rect x="282" y="278" width="34" height="20" rx="10" fill="#40ffbc"/>
-        <circle cx="306" cy="288" r="8" fill="#0e0e12"/>
-
-        <line x1="32" y1="308" x2="314" y2="308" stroke="#f5fbff" stroke-opacity="0.06"/>
-
-        <text x="32" y="326" font-size="11.5" font-weight="650" fill="#f5fbff">Heavy effects</text>
-        <text x="122" y="326" font-size="9.5" font-weight="500" fill="#f5fbff" fill-opacity="0.4">No blur or glows</text>
-        <rect x="282" y="314" width="34" height="20" rx="10" fill="#40ffbc"/>
-        <circle cx="306" cy="324" r="8" fill="#0e0e12"/>
-      </g>
+      <!-- footer -->
+      <text x="18" y="296" font-size="10.5" font-weight="500" fill="#f5fbff" fill-opacity="0.38">GitHub · Report an issue</text>
+      <text x="328" y="296" text-anchor="end" font-size="10.5" font-weight="500" fill="#f5fbff" fill-opacity="0.38">KroJIak</text>
     </g>
 
     <!-- Snow-off motif -->
-    <g transform="translate(742 318)" filter="url(#mintGlow)">
+    <g transform="translate(742 330)" filter="url(#mintGlow)">
       <circle cx="0" cy="0" r="26" fill="#0d0d10" stroke="#40ffbc" stroke-opacity="0.5"/>
       <g stroke="#83ffd4" stroke-width="2.2" stroke-linecap="round">
         <path d="M0 -12V12M-10.4 -6 10.4 6M-10.4 6 10.4 -6"/>

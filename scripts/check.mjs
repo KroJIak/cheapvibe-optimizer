@@ -48,6 +48,19 @@ if (manifest) {
   ].filter(Boolean);
 
   for (const file of referenced) assertFile(file);
+
+  const defaultLocale = manifest.default_locale || 'en';
+  assertFile(`_locales/${defaultLocale}/messages.json`);
+  for (const locale of ['en', 'ru']) {
+    const localePath = `_locales/${locale}/messages.json`;
+    const messages = readJson(localePath);
+    if (!messages) continue;
+    for (const key of ['extensionName', 'extensionShortName', 'extensionDescription', 'actionTitle']) {
+      if (!messages[key] || typeof messages[key].message !== 'string' || !messages[key].message) {
+        fail(`${localePath}: missing message "${key}"`);
+      }
+    }
+  }
 }
 
 const jsFiles = [

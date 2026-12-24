@@ -17,81 +17,36 @@
           </span>
           <div class="brand__copy">
             <h1>CheapVibe Optimizer</h1>
-            <p>Лёгкий и быстрый cheapvibecode.ru</p>
+            <p id="tagline" data-i18n="appTagline">Лёгкий и быстрый cheapvibecode.ru</p>
           </div>
         </div>
-        <span class="version" id="version">v0.1.0</span>
+        <label class="lang">
+          <span class="sr-only" id="lang-label" data-i18n="language">Язык</span>
+          <select id="lang-select" aria-labelledby="lang-label">
+            <option value="auto" data-i18n="langAuto">Авто</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+        </label>
       </header>
 
-      <section class="status-card" id="status-card" data-state="loading">
-        <div class="status-card__main">
-          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
-          <div class="status-card__copy">
-            <b id="status-title">Проверяем страницу…</b>
-            <p id="status-subtitle">Подключаемся к активной вкладке</p>
-          </div>
-          <button type="button" class="link-btn hidden" id="disable-btn">Выключить</button>
-        </div>
-        <div class="status-card__meta" id="site-meta">—</div>
-      </section>
-
-      <button type="button" class="optimize-btn" id="optimize-btn" disabled>
-        <span class="optimize-btn__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2 4.5 13.5H11l-1 8.5L18.5 10H12l1-8Z" />
-          </svg>
+      <button
+        type="button"
+        class="master-toggle"
+        id="optimize-toggle"
+        role="switch"
+        aria-checked="true"
+        aria-label="Оптимизация"
+      >
+        <span class="master-toggle__label" data-i18n="optimization">Оптимизация</span>
+        <span class="master-toggle__track" aria-hidden="true">
+          <span class="master-toggle__thumb">
+            <svg class="master-toggle__play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.2v13.6L19 12 8 5.2Z" />
+            </svg>
+          </span>
         </span>
-        <span class="optimize-btn__label" id="optimize-label">Оптимизировать</span>
-        <span class="optimize-btn__arrow" aria-hidden="true">→</span>
       </button>
-      <p class="hint" id="optimize-hint">Откроет cheapvibecode.ru и применит оптимизацию.</p>
-
-      <section class="card" aria-labelledby="settings-title">
-        <div class="card__head">
-          <h2 id="settings-title">Настройки</h2>
-          <span class="card__badge" id="settings-badge">4 функции</span>
-        </div>
-
-        <div class="row">
-          <div class="row__copy">
-            <b>Снег и гирлянды</b>
-            <small>Показывать зимние эффекты на сайте</small>
-          </div>
-          <button type="button" class="switch" id="sw-snow" role="switch" aria-checked="false" aria-label="Снег и гирлянды">
-            <span class="switch__thumb"></span>
-          </button>
-        </div>
-
-        <div class="row">
-          <div class="row__copy">
-            <b>Декоративные анимации</b>
-            <small>Отключить постоянные движения и переходы</small>
-          </div>
-          <button type="button" class="switch" id="sw-animations" role="switch" aria-checked="true" aria-label="Декоративные анимации">
-            <span class="switch__thumb"></span>
-          </button>
-        </div>
-
-        <div class="row">
-          <div class="row__copy">
-            <b>Тяжёлые эффекты</b>
-            <small>Убрать blur, backdrop-filter и свечение</small>
-          </div>
-          <button type="button" class="switch" id="sw-heavy" role="switch" aria-checked="true" aria-label="Тяжёлые эффекты">
-            <span class="switch__thumb"></span>
-          </button>
-        </div>
-
-        <div class="row">
-          <div class="row__copy">
-            <b>Пауза в фоне</b>
-            <small>Останавливать анимации в неактивной вкладке</small>
-          </div>
-          <button type="button" class="switch" id="sw-pause" role="switch" aria-checked="true" aria-label="Пауза в фоне">
-            <span class="switch__thumb"></span>
-          </button>
-        </div>
-      </section>
 
       <section class="notice hidden" id="notice" data-kind="warn">
         <div class="notice__icon" aria-hidden="true">
@@ -105,29 +60,84 @@
           <b id="notice-title">Сайт обновился</b>
           <p id="notice-text"></p>
           <div class="notice__actions">
-            <button type="button" class="btn btn--small btn--mint" id="notice-check">Проверить обновление</button>
-            <button type="button" class="btn btn--small" id="notice-report">Сообщить автору</button>
+            <button type="button" class="btn btn--small btn--mint" id="notice-check" data-i18n="checkUpdate">
+              Проверить обновление
+            </button>
+            <button type="button" class="btn btn--small" id="notice-report" data-i18n="reportAuthor">
+              Сообщить автору
+            </button>
           </div>
         </div>
       </section>
 
+      <details class="card details" id="extra-settings">
+        <summary class="details__summary">
+          <span data-i18n="extraSettings">Дополнительные настройки</span>
+          <svg class="details__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <div class="details__body">
+          <div class="row">
+            <div class="row__copy">
+              <b data-i18n="snowTitle">Снег и гирлянды</b>
+              <small data-i18n="snowDesc">Показывать зимние эффекты на сайте</small>
+            </div>
+            <button type="button" class="switch" id="sw-snow" role="switch" aria-checked="false" aria-label="Снег и гирлянды">
+              <span class="switch__thumb"></span>
+            </button>
+          </div>
+
+          <div class="row">
+            <div class="row__copy">
+              <b data-i18n="animationsTitle">Декоративные анимации</b>
+              <small data-i18n="animationsDesc">Отключить постоянные движения и переходы</small>
+            </div>
+            <button type="button" class="switch" id="sw-animations" role="switch" aria-checked="true" aria-label="Декоративные анимации">
+              <span class="switch__thumb"></span>
+            </button>
+          </div>
+
+          <div class="row">
+            <div class="row__copy">
+              <b data-i18n="heavyTitle">Тяжёлые эффекты</b>
+              <small data-i18n="heavyDesc">Убрать blur, backdrop-filter и свечение</small>
+            </div>
+            <button type="button" class="switch" id="sw-heavy" role="switch" aria-checked="true" aria-label="Тяжёлые эффекты">
+              <span class="switch__thumb"></span>
+            </button>
+          </div>
+
+          <div class="row">
+            <div class="row__copy">
+              <b data-i18n="pauseTitle">Пауза в фоне</b>
+              <small data-i18n="pauseDesc">Останавливать анимации в неактивной вкладке</small>
+            </div>
+            <button type="button" class="switch" id="sw-pause" role="switch" aria-checked="true" aria-label="Пауза в фоне">
+              <span class="switch__thumb"></span>
+            </button>
+          </div>
+        </div>
+      </details>
+
       <section class="card update-card" aria-labelledby="update-title">
         <div class="update-card__copy">
-          <b id="update-title">Обновления</b>
-          <p id="update-text">Проверяем GitHub Releases…</p>
+          <b id="update-title" data-i18n="updatesTitle">Обновления</b>
+          <p id="update-text">Проверяем обновления…</p>
         </div>
         <div class="update-card__actions">
-          <button type="button" class="btn btn--small" id="check-updates">Проверить</button>
-          <a class="btn btn--small btn--mint hidden" id="download-update" href="#" target="_blank" rel="noreferrer">Скачать</a>
+          <button type="button" class="btn btn--small" id="check-updates" data-i18n="check">Проверить</button>
+          <a class="btn btn--small btn--mint hidden" id="download-update" href="#" target="_blank" rel="noreferrer" data-i18n="download">Скачать</a>
         </div>
       </section>
 
       <footer class="foot">
         <a href="https://github.com/KroJIak/cheapvibe-optimizer" target="_blank" rel="noreferrer">GitHub</a>
         <span aria-hidden="true">·</span>
-        <a href="https://github.com/KroJIak/cheapvibe-optimizer/issues" id="report-link" target="_blank" rel="noreferrer">Сообщить о проблеме</a>
+        <a href="https://github.com/KroJIak/cheapvibe-optimizer/issues" id="report-link" target="_blank" rel="noreferrer" data-i18n="reportIssue">Сообщить о проблеме</a>
         <span class="foot__spacer"></span>
-        <span class="foot__privacy">Без телеметрии</span>
+        <a href="https://github.com/KroJIak" target="_blank" rel="noreferrer">KroJIak</a>
+        <span class="foot__version" id="version">v0.2.0</span>
       </footer>
     </main>
 
