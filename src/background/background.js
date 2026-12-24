@@ -274,7 +274,7 @@ if (typeof globalThis.CVO === 'undefined' && typeof importScripts === 'function'
 
     if (message.type === 'CVO_OPEN_URL') {
       const url = typeof message.url === 'string' ? message.url : '';
-      if (/^https:\/\/(github\.com|cheapvibecode\.ru)\//i.test(url)) {
+      if (/^https:\/\/(github\.com|cheapvibecode\.(ru|com))\//i.test(url)) {
         try {
           chrome.tabs.create({ url }, () => {
             void chrome.runtime.lastError;

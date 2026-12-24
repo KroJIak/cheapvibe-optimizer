@@ -13,6 +13,7 @@ test('defaults enable optimization and hide snow', () => {
   assert.equal(settings.disableAnimations, true);
   assert.equal(settings.disableHeavyEffects, true);
   assert.equal(settings.pauseInBackground, true);
+  assert.equal(settings.addHomeLink, true);
   assert.equal(settings.lang, 'auto');
 });
 
@@ -23,12 +24,14 @@ test('normalizeSettings merges valid booleans and ignores junk', () => {
     disableAnimations: 'yes',
     unknownKey: true,
     pauseInBackground: false,
+    addHomeLink: false,
     lang: 'de',
   });
   assert.equal(settings.enabled, false);
   assert.equal(settings.snow, true);
   assert.equal(settings.disableAnimations, CVO.DEFAULTS.disableAnimations);
   assert.equal(settings.pauseInBackground, false);
+  assert.equal(settings.addHomeLink, false);
   assert.equal(settings.lang, 'auto');
   assert.equal('unknownKey' in settings, false);
 });

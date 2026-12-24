@@ -49,6 +49,17 @@ if (manifest) {
 
   for (const file of referenced) assertFile(file);
 
+  const matches = (manifest.content_scripts || []).flatMap((entry) => entry.matches || []);
+  const hostPermissions = manifest.host_permissions || [];
+  for (const domain of ['cheapvibecode.ru', 'cheapvibecode.com']) {
+    if (!matches.some((pattern) => pattern.includes(domain))) {
+      fail(`content_scripts.matches does not cover ${domain}`);
+    }
+    if (!hostPermissions.some((pattern) => pattern.includes(domain))) {
+      fail(`host_permissions does not cover ${domain}`);
+    }
+  }
+
   const defaultLocale = manifest.default_locale || 'en';
   assertFile(`_locales/${defaultLocale}/messages.json`);
   for (const locale of ['en', 'ru']) {

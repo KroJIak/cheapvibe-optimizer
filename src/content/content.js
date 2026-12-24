@@ -82,6 +82,7 @@
   let lastReportKey = '';
 
   let switchEl = null;
+  let homeLinkEl = null;
   let bannerEl = null;
   let bannerKey = '';
   let bannerAction = null;
@@ -248,6 +249,56 @@
     switchEl.setAttribute('aria-checked', on ? 'true' : 'false');
     switchEl.setAttribute('title', t(on ? 'snowOnTitle' : 'snowOffTitle'));
     switchEl.setAttribute('aria-label', t(on ? 'snowOnLabel' : 'snowOffLabel'));
+  }
+
+  /* ---------------------------------------------------------------------- *
+   * "Главная" link in the site header
+   * ---------------------------------------------------------------------- */
+
+  function ensureHomeLink() {
+    if (!document.body) return;
+
+    const nav = document.querySelector('.hd .hd-nav');
+    const enabled = Boolean(settings.addHomeLink);
+    const siteOwnLink = nav
+      ? nav.querySelector('a[href="/portal/dashboard"]:not([data-cvo-home-link])')
+      : null;
+
+    if (!enabled || !nav || siteOwnLink) {
+      if (homeLinkEl && homeLinkEl.isConnected) homeLinkEl.remove();
+      return;
+    }
+
+    if (!homeLinkEl) {
+      homeLinkEl = document.createElement('a');
+      homeLinkEl.href = '/portal/dashboard';
+      homeLinkEl.className = 'hd-link hd-type';
+      homeLinkEl.dataset.cvoHomeLink = 'true';
+      homeLinkEl.setAttribute('aria-label', 'Главная');
+
+      const ghost = document.createElement('span');
+      ghost.className = 'hd-type__ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.textContent = 'Главная';
+
+      const live = document.createElement('span');
+      live.className = 'hd-type__live';
+      live.setAttribute('aria-hidden', 'true');
+      live.textContent = 'Главная';
+
+      homeLinkEl.append(ghost, live);
+    }
+
+    if (!homeLinkEl.isConnected) nav.insertBefore(homeLinkEl, nav.firstElementChild);
+    updateHomeLink();
+  }
+
+  function updateHomeLink() {
+    if (!homeLinkEl) return;
+    const path = location.pathname.replace(/\/+$/, '') || '/';
+    const active = path === '/portal' || path === '/portal/dashboard';
+    if (active) homeLinkEl.setAttribute('aria-current', 'page');
+    else homeLinkEl.removeAttribute('aria-current');
   }
 
   /* ---------------------------------------------------------------------- *
@@ -426,7 +477,7 @@
 
   function openExternal(url) {
     if (!url) return;
-    const allowed = /^https:\/\/(github\.com|cheapvibecode\.ru)\//i.test(url);
+    const allowed = /^https:\/\/(github\.com|cheapvibecode\.(ru|com))\//i.test(url);
     if (!allowed) return;
     try {
       // Let the background open the tab: it works in both Chrome and Firefox
@@ -631,7 +682,11 @@
   function syncNow() {
     lastHref = location.href;
     applyAll();
-    if (headerMountAllowed) ensureHeaderSwitch();
+    if (headerMountAllowed) {
+      ensureHeaderSwitch();
+      ensureHomeLink();
+    }
+    updateHomeLink();
 
     if (pageCheckReady && document.readyState !== 'loading' && document.body) {
       const nextStatus = evaluatePageStatus();
@@ -737,6 +792,17 @@
       }
 
       if (!headerMountAllowed) return;
+
+      if (settings.addHomeLink) {
+        if (homeLinkEl && !homeLinkEl.isConnected) {
+          scheduleSync(60);
+          return;
+        }
+        if (!homeLinkEl && document.querySelector('.hd .hd-nav')) {
+          scheduleSync(60);
+          return;
+        }
+      }
 
       // Header is re-rendered by the portal layout on navigation. Re-mount the
       // switch only when it actually disappeared; avoid running sync on every

@@ -11,7 +11,7 @@
   if (!CVO) return;
 
   const { STORAGE_KEYS } = CVO;
-  const SITE_RE = /^https:\/\/(www\.)?cheapvibecode\.ru(\/|$)/i;
+  const SITE_RE = /^https:\/\/(www\.)?cheapvibecode\.(ru|com)(\/|$)/i;
 
   let settings = { ...CVO.DEFAULTS };
   let tab = null;
@@ -28,6 +28,7 @@
     version: $('version'),
     langSelect: $('lang-select'),
     optimizeToggle: $('optimize-toggle'),
+    swHome: $('sw-home'),
     swSnow: $('sw-snow'),
     swAnimations: $('sw-animations'),
     swHeavy: $('sw-heavy'),
@@ -318,11 +319,13 @@
   }
 
   function renderSwitches() {
+    els.swHome.setAttribute('aria-checked', settings.addHomeLink ? 'true' : 'false');
     els.swSnow.setAttribute('aria-checked', settings.snow ? 'true' : 'false');
     els.swAnimations.setAttribute('aria-checked', settings.disableAnimations ? 'true' : 'false');
     els.swHeavy.setAttribute('aria-checked', settings.disableHeavyEffects ? 'true' : 'false');
     els.swPause.setAttribute('aria-checked', settings.pauseInBackground ? 'true' : 'false');
 
+    els.swHome.setAttribute('aria-label', t('homeLinkTitle'));
     els.swSnow.setAttribute('aria-label', t('snowTitle'));
     els.swAnimations.setAttribute('aria-label', t('animationsTitle'));
     els.swHeavy.setAttribute('aria-label', t('heavyTitle'));
@@ -424,6 +427,7 @@
     els.optimizeToggle.addEventListener('click', toggleOptimization);
     els.langSelect.addEventListener('change', changeLanguage);
 
+    els.swHome.addEventListener('click', () => toggleSetting('addHomeLink'));
     els.swSnow.addEventListener('click', () => toggleSetting('snow'));
     els.swAnimations.addEventListener('click', () => toggleSetting('disableAnimations'));
     els.swHeavy.addEventListener('click', () => toggleSetting('disableHeavyEffects'));

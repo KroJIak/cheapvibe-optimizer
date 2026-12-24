@@ -33,6 +33,7 @@
     disableAnimations: true,
     disableHeavyEffects: true,
     pauseInBackground: true,
+    addHomeLink: true,
     lang: 'auto',
   });
 
@@ -102,6 +103,8 @@
       heavyDesc: 'Убрать blur, backdrop-filter и свечение',
       pauseTitle: 'Пауза в фоне',
       pauseDesc: 'Останавливать анимации в неактивной вкладке',
+      homeLinkTitle: 'Кнопка «Главная»',
+      homeLinkDesc: 'Добавить пункт «Главная» в шапку сайта',
       updatesTitle: 'Обновления',
       updatesChecking: 'Проверяем обновления…',
       updatesUpToDate: 'Установлена последняя версия.',
@@ -167,6 +170,8 @@
       heavyDesc: 'Remove blur, backdrop-filter and glows',
       pauseTitle: 'Pause in background',
       pauseDesc: 'Pause animations in inactive tabs',
+      homeLinkTitle: 'Home button',
+      homeLinkDesc: 'Add a Home link to the site header',
       updatesTitle: 'Updates',
       updatesChecking: 'Checking for updates…',
       updatesUpToDate: 'You have the latest version.',
